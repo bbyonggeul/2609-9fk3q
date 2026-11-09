@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>머니레터 보관함 | 뿅글이</title>
+<meta name="description" content="뿅글이 머니레터 지난 호 모음">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#EDF1F6; --paper2:#F9FBFD; --ink:#151B29;
+  --green:#16375C; --butter:#F0B03C; --lilac:#D9E5F3;
+  --night:#101A35; --line:#151B29; --mut:#68738A;
+  --sans:'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  padding:40px 16px 60px;
+}
+.wrap{max-width:560px;margin:0 auto}
+.hero{
+  border:1.5px solid var(--line);border-radius:16px;
+  background:var(--night);color:#fff;
+  padding:30px 24px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.4px),
+                   radial-gradient(circle,rgba(255,255,255,.3) 1px,transparent 1.3px);
+  background-size:74px 74px,47px 47px;background-position:0 0,23px 31px;opacity:.5;
+}
+.hero > *{position:relative;z-index:1}
+.lb{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+    color:var(--night);background:var(--butter);padding:5px 10px;border-radius:999px}
+.hero h1{margin:14px 0 0;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.hero p{margin:10px 0 0;font-size:13px;color:#BFCCE2;line-height:1.65;word-break:keep-all}
+h2{margin:34px 0 12px;font-size:14px;font-weight:800;color:var(--green);letter-spacing:-.01em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li a{
+  display:flex;align-items:center;gap:13px;
+  padding:17px 17px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--paper2);text-decoration:none;transition:.15s;
+}
+li a:hover{background:var(--lilac);transform:translateY(-1px)}
+.iss{font-size:16px;font-weight:800;color:var(--green);min-width:66px;letter-spacing:-.02em}
+.ttl{flex:1}
+.ttl b{display:block;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.ttl span{display:block;margin-top:3px;font-size:12px;color:var(--mut);word-break:keep-all;line-height:1.5}
+.arw{font-size:15px;color:var(--mut)}
+li.new a{background:var(--night);border-color:var(--night)}
+li.new a:hover{background:#17244a}
+li.new .iss{color:var(--butter)}
+li.new .ttl b{color:#fff}
+li.new .ttl span{color:#BFCCE2}
+li.new .arw{color:var(--butter)}
+.note{margin:26px 0 0;padding:16px 17px;border:1.5px dashed var(--mut);border-radius:12px;
+      font-size:12px;color:var(--mut);line-height:1.7;word-break:keep-all}
+footer{margin:40px 0 0;text-align:center;font-size:12px;color:var(--mut)}
+footer b{display:block;font-size:14px;color:var(--ink);margin-bottom:5px}
+@media(max-width:420px){
+  body{padding:26px 14px 44px}
+  .hero{padding:24px 19px}
+  .hero h1{font-size:23px}
+  .iss{min-width:58px;font-size:15px}
+  .ttl b{font-size:13px}
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1322; --paper2:#141C2E; --ink:#E8EDF5;
+    --green:#8FB3DC; --lilac:#1E2A42; --line:#2A3752; --mut:#8A95AB;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1322; --paper2:#141C2E; --ink:#E8EDF5;
+  --green:#8FB3DC; --lilac:#1E2A42; --line:#2A3752; --mut:#8A95AB;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="lb">풀패키지 결제자 전용</span>
+    <h1>머니레터 보관함</h1>
+    <p>매달 보내드린 머니레터를 모아뒀어요.<br>놓치신 호가 있다면 여기서 보실 수 있습니다!</p>
+  </header>
+
+  <h2>전체 호</h2>
+  <ul>
+    <li class="new">
+      <a href="https://bbyonggeul.github.io/2608-9fk3q/2611.html">
+        <span class="iss">2026.11</span>
+        <span class="ttl">
+          <b>겨울호</b>
+          <span>고향사랑기부제 마감, 평생 할인 알뜰폰, 연말 카드 캐시백, 연금저축 비교</span>
+        </span>
+        <span class="arw">&#8594;</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://bbyonggeul.github.io/2609-9fk3q/money.html">
+        <span class="iss">2026.08</span>
+        <span class="ttl">
+          <b>여름호</b>
+          <span>증권사 계좌 개설 이벤트, 중개형 ISA 수수료 비교, 여름 카드 혜택</span>
+        </span>
+        <span class="arw">&#8594;</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="note">
+    지난 호에 담긴 <b>금리와 이벤트는 그 달 기준</b>이에요. 시간이 지나 끝났거나 조건이 바뀐 것도 있으니
+    가입 전에는 꼭 해당 금융사에서 다시 확인해주세요. 최신 정보는 <b>맨 위 최근 호</b>에 담겨 있습니다!
+  </p>
+
+  <footer>
+    <b>MONEY LETTER</b>
+    뿅글이 드림
+  </footer>
+
+</div>
+</body>
+</html>

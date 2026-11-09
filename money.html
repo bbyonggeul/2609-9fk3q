@@ -843,6 +843,13 @@ body{
 }
 
 /* ─── FOOT ─────────────────────────────── */
+/* ── 최신호 안내 배너 ── */
+.newest{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--night);text-decoration:none}
+.newest .lb{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--night);background:var(--butter);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.newest .tx{flex:1;font-size:13px;font-weight:700;color:#fff;word-break:keep-all;line-height:1.5}
+.newest .ar{font-size:15px;color:var(--butter)}
+@media(max-width:420px){.newest{gap:9px;padding:12px 13px}.newest .tx{font-size:12px}}
+
 .foot{
   margin:26px 14px 0;
   padding:22px 6px 34px;text-align:center;
@@ -857,6 +864,12 @@ body{
 </head>
 <body>
 <div class="wrap">
+
+  <a class="newest" href="https://bbyonggeul.github.io/2608-9fk3q/2611.html">
+    <span class="lb">최신호</span>
+    <span class="tx">11월 머니레터가 나왔어요! 고향사랑기부제 마감과 연말 카드 캐시백을 담았습니다.</span>
+    <span class="ar">&#8594;</span>
+  </a>
 
   <header class="hero">
     <div class="meta">
