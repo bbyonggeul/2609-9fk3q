@@ -261,11 +261,12 @@ hr.dbl { border-top: 4px double var(--ink); }
 .gauge .tick.b span { top: calc(100% + 2px); }
 .gauge .tick.b.edge span { left: auto; right: 0; transform: none; }
 .gauge .tick.a.edge-l span { left: 0; transform: none; }
-.verdict { margin-top: 16px; padding: 14px 14px 14px 16px; border-left: 5px solid var(--ink); background: var(--paper-2); border-radius: 0 8px 8px 0; }
-.verdict b { display: block; font-size: 18px; font-weight: 800; line-height: 1.3; }
-.verdict p { margin-top: 6px; font-size: 14.5px; }
-.verdict.go { border-color: var(--green); background: var(--green-soft); }
-.verdict.stop { border-color: var(--red); background: var(--red-soft); }
+/* 계산 결론: 라벨테이프 + 형광펜 그은 제목 (색 띠 상자는 안 씀) */
+.verdict { position: relative; margin-top: 30px; padding: 26px 16px 16px; background: var(--paper-2); border-radius: 16px 11px 17px 12px; }
+.verdict .tape { position: absolute; left: 14px; top: -12px; background: var(--ink); color: #fff; font-family: var(--rcpt); font-size: 13.5px; font-weight: 700; line-height: 1.3; padding: 3px 11px 4px; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 2px 0 rgba(0, 0, 0, .14); }
+.verdict b { display: block; font-size: 20px; font-weight: 800; line-height: 1.5; letter-spacing: -.025em; }
+.verdict .hl { background: linear-gradient(transparent 56%, var(--hl) 56%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 3px; margin: 0 -3px; }
+.verdict p { margin-top: 8px; font-size: 14.5px; }
 .rate { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
 .rate select { border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); padding: 4px 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .empty { padding: 18px 0 6px; text-align: center; color: var(--muted); font-size: 14px; }
@@ -1800,35 +1801,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     h += '<div class="rate"><label for="rate">세율 구간</label><select id="rate">' + [6, 15, 24, 35, 38].map(function (x) { return '<option value="' + x + '"' + (x === rate ? ' selected' : '') + '>' + x + '%</option>'; }).join('') +
       '</select><span>총급여로 어림한 구간이에요. 미리보기에서 본 내 구간으로 바꿔보세요.</span></div>';
 
-    var vb, vp, vc = '';
+    var vb, vp;
     if (r.status === 'under') {
       vb = '아직 공제가 시작되기 전이에요';
       vp = '카드 공제는 총급여의 25%(' + W(r.T) + ')를 넘게 쓴 금액부터 시작되는데, 거기까지 ' + W(r.gapToT) + ' 남았어요. 12월에 그보다 더 쓸 게 아니라면 어떤 카드를 써도 공제는 0원이거든요. 그냥 혜택 좋은 신용카드 쓰세요! 공제받겠다고 더 쓰는 건 순서가 반대예요.';
     } else if (r.status === 'full') {
-      vb = '한도를 이미 다 채우셨어요'; vc = ' stop';
+      vb = '한도를 이미 다 채우셨어요';
       vp = '더 써도 기본 공제는 안 늘어나요. 남은 12월은 혜택 좋은 신용카드로 쓰시면 돼요. 전통시장·대중교통' + (pay <= 7000 ? '·문화체육' : '') + '은 한도가 따로 ' + (pay <= 7000 ? 300 : 200) + '만 원 더 있어요.';
     } else if (r.creditGap > 0) {
-      vb = '신용카드 조금 더, 그다음부터 체크카드'; vc = ' go';
+      vb = '신용카드 조금 더, <span class="nw">그다음부터 체크카드</span>';
       vp = '신용카드로 쓴 금액이 공제가 시작되는 ' + W(r.T) + '보다 ' + W(r.creditGap) + ' 적어요. 거기까지는 신용카드로 써도 체크카드랑 공제 효과가 똑같거든요. 그 뒤부터는 체크카드·현금영수증이 2배 유리해요. 한도까지는 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요.';
     } else {
-      vb = '지금부터는 체크카드·현금영수증이에요'; vc = ' go';
-      vp = '공제가 시작되는 ' + W(r.T) + '은 넘으셨어요. 이제 쓰는 돈은 전부 공제되는데 신용카드는 15%, 체크카드·현금영수증은 30%예요. 한도까지는 체크카드로 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요. 그렇다고 일부러 더 쓰시면 안 돼요!';
+      vb = '지금부터는 <span class="nw">체크카드·현금영수증 챙기세요!</span>';
+      vp = '공제가 시작되는 ' + W(r.T) + '은 넘으셨어요. 이제 쓰는 돈은 전부 공제되는데 신용카드는 15%, 체크카드·현금영수증은 30%예요. 한도까지는 체크카드로 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요. <span class="nw">(일부러 더 쓸 필요는 없습니다~!)</span>';
     }
-    h += '<div class="verdict' + vc + '"><b>' + vb + '</b><p>' + vp + '</p></div>';
+    h += '<div class="verdict"><span class="tape">결론</span><b><span class="hl">' + vb + '</span></b><p>' + vp + '</p></div>';
 
     if (more > 0) {
       var a = YE.cardCalc(pay, kids, credit + more, debit).ded - r.ded, b = YE.cardCalc(pay, kids, credit, debit + more).ded - r.ded;
       h += '<div class="calcbox gap"><p class="small">12월에 ' + W(more) + '을 더 쓴다면</p>' + row('신용카드로', '공제 +' + W(a)) + row('체크카드·현금영수증으로', '공제 +' + W(b)) +
         '<p class="small" style="margin-top:6px">' + (b - a > 0.05 ? '체크카드로 쓰면 세금이 약 ' + tax(b - a).toLocaleString('ko-KR') + '원 더 줄어요.' : '어느 카드로 써도 공제는 똑같아요. 혜택 좋은 카드로 쓰세요!') + '</p></div>';
-    }
-    if (r.total > r.T) {
-      var mix;
-      if (r.best.ded - r.ded > 0.5) {
-        mix = '같은 ' + W(r.total) + '을 신용카드 ' + W(r.best.credit) + ' + 체크카드 ' + W(r.best.debit) + '으로 나눠 쓰셨다면 공제액이 ' + W(r.best.ded) + '이었어요. 내년엔 한 달에 신용카드 ' + W(Math.round(r.best.credit / 12)) + ', 체크카드 ' + W(Math.round(r.best.debit / 12)) + ' 정도로 맞춰보세요.';
-      } else if (r.total >= r.creditOnlyFull) {
-        mix = '1년에 ' + W(Math.round(r.creditOnlyFull)) + ' 넘게 쓰시는 분이라 신용카드만 써도 한도가 차요. 굳이 체크카드를 쓰실 필요가 없어요.';
-      } else mix = '지금 쓰시는 비율이 이미 제일 유리한 조합이에요!';
-      h += '<p class="small gap">' + mix + '</p>';
     }
     out.innerHTML = h;
   }
