@@ -68,8 +68,8 @@ mark { background: linear-gradient(transparent 52%, var(--hl) 52%); color: inher
   -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x;
   mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; }
 .zz-b { border-radius: 10px 10px 0 0; padding-bottom: calc(22px + var(--z));
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 100% repeat-x;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 100% repeat-x; }
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 51% no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% 51% no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; }
 .card { border-radius: 10px; }
 
 hr { border: 0; margin: 14px 0; }
@@ -107,19 +107,21 @@ hr.dbl { border-top: 4px double var(--ink); }
 .hero h1 { font-size: clamp(46px, 14.2vw, 78px); line-height: .98; letter-spacing: -.045em; margin-top: 4px; }
 .hero h1 span { display: block; }
 .hero .stamp { position: absolute; right: 18px; top: 70px; z-index: 2; }
-/* 목차: 일정 줄과 헷갈리지 않게 누르는 버튼 모양으로 */
-.toc-h { text-align: center; font-family: var(--rcpt); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .4em; text-indent: .4em; margin-bottom: 10px; }
-.toc a { display: block; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 9px; padding: 12px 13px; line-height: 1.3; background: var(--paper); }
-.toc a b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
-.toc a span { display: block; font-family: var(--rcpt); font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-.toc a:hover, .toc a:focus-visible { background: var(--hl); }
-.toc a.toc-main { background: var(--ink); color: #fff; padding: 15px 16px; }
-.toc a.toc-main b { font-size: 18px; }
-.toc a.toc-main span { color: rgba(255, 255, 255, .78); }
-.toc a.toc-main:hover, .toc a.toc-main:focus-visible { background: #000; }
-.toc-list { display: grid; gap: 8px; margin-top: 8px; }
-.toc-list a b { white-space: nowrap; }
-.toc a i { font-style: normal; }
+/* 첫 화면 순서 안내: 1단계부터 화살표로 이어지는 흐름. 1단계만 매트 초록으로 강조 */
+.flow-h { text-align: center; font-family: var(--rcpt); font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .14em; text-indent: .14em; margin-bottom: 11px; }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; }
+.flow li { position: relative; }
+.flow li + li::before { content: ""; position: absolute; left: 31px; top: -16px; width: 12px; height: 15px; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'><path d='M6 0v9' stroke='%2316181C' stroke-width='2'/><path d='M1 8h10l-5 7z' fill='%2316181C'/></svg>") no-repeat center / contain; }
+.flow a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 9px; padding: 11px 12px; line-height: 1.3; background: var(--paper); }
+.flow .st { flex: none; font-family: var(--rcpt); font-size: 12.5px; font-weight: 700; line-height: 1.3; background: var(--ink); color: #fff; border-radius: 4px; padding: 3px 7px 4px; }
+.flow a b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.flow a i { font-style: normal; }
+.flow a:hover, .flow a:focus-visible { background: var(--hl); }
+.flow a.on { background: var(--mat); border-color: var(--mat); color: #fff; padding: 15px 12px; }
+.flow a.on b { font-size: 18px; }
+.flow a.on .st { background: #fff; color: var(--mat-d); }
+.flow a.on:hover, .flow a.on:focus-visible { background: var(--mat-d); border-color: var(--mat-d); }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--rcpt); }
 .total span { font-size: 15px; font-weight: 700; }
 .total b { font-family: var(--font); font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
@@ -139,11 +141,13 @@ hr.dbl { border-top: 4px double var(--ink); }
 .nav { position: sticky; top: 0; z-index: 20; margin: 22px -16px 0; padding: 9px 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: rgba(19, 74, 55, .93); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .nav::-webkit-scrollbar { display: none; }
 .nav a { flex: none; color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 6px 12px; border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 999px; line-height: 1.3; }
+.nav a i { font-style: normal; font-family: var(--rcpt); font-weight: 700; margin-right: 6px; opacity: .78; }
 .nav a:hover, .nav a:focus-visible { background: #fff; color: var(--mat-d); border-color: #fff; }
 
 /* ───────── 섹션 머리 ───────── */
 .sec { margin-top: 52px; color: #fff; }
-.sec h2 { font-size: 30px; letter-spacing: -.035em; text-shadow: 0 2px 10px rgba(5, 36, 25, .3); }
+.sec .step { display: inline-block; margin: 0 0 10px; font-family: var(--rcpt); font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--mat-d); background: #fff; padding: 3px 10px 4px; border-radius: 3px; transform: rotate(-1.6deg); box-shadow: 0 2px 0 rgba(5, 36, 25, .28); opacity: 1; }
+.sec h2 { font-size: 30px; letter-spacing: -.035em; text-shadow: 0 2px 10px rgba(5, 36, 25, .3); text-wrap: balance; }
 .sec p { margin-top: 8px; font-size: 15px; opacity: .95; }
 .rc h3 { font-size: 20px; }
 .rc h3 + p { margin-top: 6px; }
@@ -192,6 +196,18 @@ hr.dbl { border-top: 4px double var(--ink); }
 .money input:focus { outline: none; background: var(--hl); }
 .money input::placeholder { color: #B5BCB7; }
 .money span { font-weight: 800; font-size: 17px; }
+/* 금액 메모: 청약·연금·병원비를 고르면 그 줄만 생기는 포스트잇 (안 적어도 됨) */
+.amts { margin-top: 16px; background: var(--note); color: var(--note-ink); border-radius: 2px; padding: 14px 14px 8px; transform: rotate(-.5deg); box-shadow: 0 6px 10px rgba(5, 36, 25, .16); }
+.amts-h { font-size: 13px; line-height: 1.5; margin-bottom: 4px; }
+.amts-h b { display: block; font-family: var(--pen); font-weight: 400; font-size: 26px; line-height: 1; margin-bottom: 5px; }
+.amt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 7px 0; }
+.amt label { min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+.amt small { flex-basis: 100%; font-size: 12px; opacity: .85; }
+.amt .in { flex: none; display: flex; align-items: baseline; gap: 5px; }
+.amt input { width: 92px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); padding: 7px 9px 5px; font-family: var(--rcpt); font-weight: 700; font-size: 20px; text-align: right; }
+.amt input:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.amt input::placeholder { color: #B5BCB7; }
+.amt .in span { font-size: 13px; font-weight: 700; }
 .btn { width: 100%; margin-top: 18px; padding: 16px 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 17px; }
 .btn:active { transform: translateY(1px); }
 .btn.ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); font-size: 14px; padding: 11px 14px; margin-top: 12px; }
@@ -234,6 +250,7 @@ hr.dbl { border-top: 4px double var(--ink); }
 .fields input::placeholder { color: #B5BCB7; }
 .fields .in span { font-size: 13px; font-weight: 700; flex: none; }
 .fields .wide { grid-column: 1 / -1; }
+.fields .wide .in { max-width: calc(50% - 6px); }
 .gauge { position: relative; height: 16px; margin: 40px 0 44px; background: var(--paper-3); border-radius: 8px; }
 .gauge i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); border-radius: 8px; max-width: 100%; transition: width .25s; }
 .gauge .zone { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(18, 105, 75, .28) 0 5px, transparent 5px 10px); }
@@ -361,15 +378,15 @@ td b { font-weight: 800; }
       <div class="row due"><span class="k">미리보기 마감</span><span class="dots"></span><span class="v">12.18 (금)</span></div>
       <div class="row due"><span class="k">올해 지출 마감</span><span class="dots"></span><span class="v">12.31 (목)</span></div>
       <hr class="dash">
-      <nav class="toc" aria-label="목차">
-        <p class="toc-h">바로가기</p>
-        <a class="toc-main" href="#mine"><b>내 상황 맞춤 영수증 뽑기</b><span>해당하는 것만 누르면 챙길 것만 나와요</span></a>
-        <div class="toc-list">
-          <a href="#changes"><b>올해 달라진 것 <i id="n-chg">10</i>가지</b></a>
-          <a href="#calc"><b>남은 기간 체크카드 써야 할까?</b></a>
-          <a href="#guide"><b>연말정산 필수 개념 <i id="n-doc">21</i>가지</b></a>
-          <a href="#todo"><b>올해, 다음 달 할 일 체크리스트</b></a>
-        </div>
+      <nav class="flow" aria-label="보는 순서">
+        <p class="flow-h">이 순서대로 따라오세요</p>
+        <ol>
+          <li><a class="on" href="#mine"><span class="st">1단계</span><b>내 상황 맞춤 영수증 뽑기</b></a></li>
+          <li><a href="#calc"><span class="st">2단계</span><b>남은 기간 체크카드 써야 할까?</b></a></li>
+          <li><a href="#changes"><span class="st">3단계</span><b>올해 달라진 것 <i data-n="chg">10</i>가지</b></a></li>
+          <li><a href="#guide"><span class="st">4단계</span><b>연말정산 필수 개념 <i data-n="doc">21</i>가지</b></a></li>
+          <li><a href="#todo"><span class="st">5단계</span><b>올해, 다음 달 할 일 체크리스트</b></a></li>
+        </ol>
       </nav>
       <hr class="dbl">
       <div class="total"><span>합계</span><b>13월의 월급</b></div>
@@ -395,43 +412,19 @@ td b { font-weight: 800; }
   <p>연말정산 환급액을 최대화하는 게 아니라 <b>내 자산을 최대화하는 것</b>이에요. 연말정산 때문에 불필요하게 소비하거나 무리해서 목돈을 묶을 필요는 없다는 점, 꼭 기억하고 읽어주세요!~~</p>
 </aside>
 
-<nav class="nav" aria-label="바로가기">
-  <a href="#changes">달라진 것</a>
-  <a href="#mine">내 영수증</a>
-  <a href="#calc">카드 계산기</a>
-  <a href="#guide">전체 가이드</a>
-  <a href="#todo">체크리스트</a>
+<nav class="nav" aria-label="단계 바로가기">
+  <a href="#mine"><i>1</i>내 영수증</a>
+  <a href="#calc"><i>2</i>카드 계산기</a>
+  <a href="#changes"><i>3</i>달라진 것</a>
+  <a href="#guide"><i>4</i>필수 개념</a>
+  <a href="#todo"><i>5</i>체크리스트</a>
 </nav>
-
-<!-- ───────── 올해 달라진 것 ───────── -->
-<section id="changes">
-  <div class="sec">
-    <h2>올해 달라진 것</h2>
-    <p>작년에 잘 챙기셨던 분들도 올해 바뀐 건 꼭 확인하세요.</p>
-  </div>
-  <div class="sheet">
-    <div class="rc zz-b">
-      <ul class="chg" id="chg">
-        <li><span class="who">누구나</span><div><b>고향사랑기부, 20만 원까지 혜택이 커졌어요</b><span>10만 원 초과~20만 원 구간 공제율 <s>16.5%</s> → 44%</span></div></li>
-        <li><span class="who">누구나</span><div><b>헬스장·수영장 이용료, 올해는 1년 치가 전부 대상이에요</b><span>작년엔 7월 결제분부터였죠. 총급여 7,000만 원 이하만 30% 소득공제</span></div></li>
-        <li><span class="who">자녀</span><div><b>카드 공제 한도가 자녀 수만큼 늘어요</b><span>자녀 1명 +50만 원, 2명 이상 +100만 원 (총급여 7,000만 원 초과는 +25만 원, +50만 원)</span></div></li>
-        <li><span class="who">자녀</span><div><b>초등 저학년 예체능 학원비도 교육비 공제</b><span>만 9세 미만 또는 초등학교 2학년 이하. 태권도·피아노·미술·수영 등</span></div></li>
-        <li><span class="who">자녀</span><div><b>소득 있는 자녀의 교육비도 공제</b><span>알바하는 대학생 자녀 등록금처럼, 자녀의 소득요건이 없어졌어요.</span></div></li>
-        <li><span class="who">자녀</span><div><b>자녀세액공제 나이가 올라갔어요</b><span><s>8세 이상</s> → 9세 이상. 올해는 2006~2016년생이 대상 (아동수당 확대에 맞춘 변경)</span></div></li>
-        <li><span class="who">자녀</span><div><b>보육수당 비과세가 자녀 수만큼</b><span><s>월 20만 원</s> → 6세 이하 자녀 1명당 월 20만 원</span></div></li>
-        <li><span class="who">월세</span><div><b>주말부부도 각자 월세 공제</b><span>주소지가 다른 무주택 부부가 각각 공제. 한도는 부부 합쳐 연 1,000만 원</span></div></li>
-        <li><span class="who">월세</span><div><b>다자녀는 더 큰 집도 공제</b><span>자녀 3명 이상이면 지역 상관없이 전용면적 100㎡ 이하까지</span></div></li>
-        <li><span class="who">투자</span><div><b>국민성장펀드 소득공제가 생겼어요</b><span>전용계좌 투자금 3,000만 원까지 40%. 이미 가입하신 분만 해당돼요.</span></div></li>
-      </ul>
-      <p class="keep"><b>그대로인 것</b> 청약통장 소득공제는 2028년까지 연장됐고, 혼인세액공제는 현행법상 올해 혼인신고분까지예요.</p>
-    </div>
-  </div>
-</section>
 
 <!-- ───────── 내 상황 체크 ───────── -->
 <section id="mine">
   <div class="sec">
-    <h2>내 상황만 골라 보기</h2>
+    <p class="step">1단계</p>
+    <h2>내 상황 맞춤 <span class="nw">영수증 뽑기</span></h2>
     <p>해당하는 것만 눌러보세요. 뿅아리가 챙길 것만 영수증으로 뽑아드릴게요!</p>
   </div>
   <div class="sheet">
@@ -495,6 +488,22 @@ td b { font-weight: 800; }
           <button type="button" class="chip" data-f="loan" aria-pressed="false">학자금대출 갚는 중</button>
           <button type="button" class="chip" data-f="fund" aria-pressed="false">국민성장펀드 가입</button>
         </div>
+        <div class="amts" id="amts" hidden>
+          <p class="amts-h"><b>올해 금액도 적어볼래요?</b><span class="nw">안 적어도 돼요!</span> <span class="nw">적으면 내 숫자로 계산해 드려요.</span></p>
+          <div class="amt" data-a="chungyak" hidden>
+            <label for="a-chungyak">청약통장에 넣은 돈</label>
+            <div class="in"><input id="a-chungyak" type="text" inputmode="numeric" placeholder="120" maxlength="5"><span>만 원</span></div>
+          </div>
+          <div class="amt" data-a="pension" hidden>
+            <label for="a-pension">연금저축·IRP에 넣은 돈</label>
+            <div class="in"><input id="a-pension" type="text" inputmode="numeric" placeholder="300" maxlength="5"><span>만 원</span></div>
+          </div>
+          <div class="amt" data-a="med" hidden>
+            <label for="a-med">병원비로 쓴 돈</label>
+            <div class="in"><input id="a-med" type="text" inputmode="numeric" placeholder="150" maxlength="5" aria-describedby="a-med-h"><span>만 원</span></div>
+            <small id="a-med-h">가족 것 포함, 실손보험으로 받은 건 빼고요</small>
+          </div>
+        </div>
       </div>
       <button class="btn" type="submit">내 영수증 뽑기</button>
     </form>
@@ -508,8 +517,9 @@ td b { font-weight: 800; }
 <!-- ───────── 카드 계산기 ───────── -->
 <section id="calc">
   <div class="sec">
-    <h2>카드 계산기</h2>
-    <p>신용카드를 쓸지 체크카드를 쓸지, 지금까지 쓴 금액만 넣으면 바로 알려드려요.</p>
+    <p class="step">2단계</p>
+    <h2>남은 기간 체크카드 <span class="nw">써야 할까?</span></h2>
+    <p>카드 계산기에 지금까지 쓴 금액만 넣으면, 신용카드를 쓸지 체크카드를 쓸지 바로 알려드려요.</p>
   </div>
   <div class="sheet">
     <div class="rc card">
@@ -526,17 +536,17 @@ td b { font-weight: 800; }
             <button type="button" class="chip sm" data-v="2" aria-pressed="false">2명+</button>
           </div>
         </div>
-        <div>
-          <label for="c-credit">신용카드<small>올해 지금까지 쓴 금액</small></label>
+        <div class="wide">
+          <label for="c-credit">올해 지금까지 쓴 신용카드 금액</label>
           <div class="in"><input id="c-credit" type="text" inputmode="numeric" placeholder="1,200" maxlength="7"><span>만 원</span></div>
         </div>
-        <div>
-          <label for="c-debit">체크카드·현금영수증<small>올해 지금까지 쓴 금액</small></label>
+        <div class="wide">
+          <label for="c-debit">올해 지금까지 쓴 체크카드·현금영수증 금액</label>
           <div class="in"><input id="c-debit" type="text" inputmode="numeric" placeholder="600" maxlength="7"><span>만 원</span></div>
         </div>
         <div class="wide">
           <label for="c-more">12월에 더 쓸 예정인 금액<small>안 넣어도 돼요. 넣으면 어느 카드가 유리한지 비교해 드려요.</small></label>
-          <div class="in" style="max-width:48%"><input id="c-more" type="text" inputmode="numeric" placeholder="100" maxlength="6"><span>만 원</span></div>
+          <div class="in"><input id="c-more" type="text" inputmode="numeric" placeholder="100" maxlength="6"><span>만 원</span></div>
         </div>
       </div>
       <p class="small gap">홈택스 미리보기(1~9월 사용액)랑 카드 앱을 보면 나와요. 세금, 공과금, 통신비, 보험료, 해외결제, 상품권은 빼고 넣으세요.</p>
@@ -551,10 +561,37 @@ td b { font-weight: 800; }
   </aside>
 </section>
 
+<!-- ───────── 올해 달라진 것 ───────── -->
+<section id="changes">
+  <div class="sec">
+    <p class="step">3단계</p>
+    <h2>올해 달라진 것 <span class="nw"><span data-n="chg">10</span>가지</span></h2>
+    <p>작년에 잘 챙기셨던 분들도 올해 바뀐 건 꼭 확인하세요.</p>
+  </div>
+  <div class="sheet">
+    <div class="rc zz-b">
+      <ul class="chg" id="chg">
+        <li><span class="who">누구나</span><div><b>고향사랑기부, 20만 원까지 혜택이 커졌어요</b><span>10만 원 초과~20만 원 구간 공제율 <s>16.5%</s> → 44%</span></div></li>
+        <li><span class="who">누구나</span><div><b>헬스장·수영장 이용료, 올해는 1년 치가 전부 대상이에요</b><span>작년엔 7월 결제분부터였죠. 총급여 7,000만 원 이하만 30% 소득공제</span></div></li>
+        <li><span class="who">자녀</span><div><b>카드 공제 한도가 자녀 수만큼 늘어요</b><span>자녀 1명 +50만 원, 2명 이상 +100만 원 (총급여 7,000만 원 초과는 +25만 원, +50만 원)</span></div></li>
+        <li><span class="who">자녀</span><div><b>초등 저학년 예체능 학원비도 교육비 공제</b><span>만 9세 미만 또는 초등학교 2학년 이하. 태권도·피아노·미술·수영 등</span></div></li>
+        <li><span class="who">자녀</span><div><b>소득 있는 자녀의 교육비도 공제</b><span>알바하는 대학생 자녀 등록금처럼, 자녀의 소득요건이 없어졌어요.</span></div></li>
+        <li><span class="who">자녀</span><div><b>자녀세액공제 나이가 올라갔어요</b><span><s>8세 이상</s> → 9세 이상. 올해는 2006~2016년생이 대상 (아동수당 확대에 맞춘 변경)</span></div></li>
+        <li><span class="who">자녀</span><div><b>보육수당 비과세가 자녀 수만큼</b><span><s>월 20만 원</s> → 6세 이하 자녀 1명당 월 20만 원</span></div></li>
+        <li><span class="who">월세</span><div><b>주말부부도 각자 월세 공제</b><span>주소지가 다른 무주택 부부가 각각 공제. 한도는 부부 합쳐 연 1,000만 원</span></div></li>
+        <li><span class="who">월세</span><div><b>다자녀는 더 큰 집도 공제</b><span>자녀 3명 이상이면 지역 상관없이 전용면적 100㎡ 이하까지</span></div></li>
+        <li><span class="who">투자</span><div><b>국민성장펀드 소득공제가 생겼어요</b><span>전용계좌 투자금 3,000만 원까지 40%. 이미 가입하신 분만 해당돼요.</span></div></li>
+      </ul>
+      <p class="keep"><b>그대로인 것</b> 청약통장 소득공제는 2028년까지 연장됐고, 혼인세액공제는 현행법상 올해 혼인신고분까지예요.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── 전체 가이드 ───────── -->
 <section id="guide">
   <div class="sec">
-    <h2>전체 가이드</h2>
+    <p class="step">4단계</p>
+    <h2>연말정산 <span class="nw">필수 개념 <span data-n="doc">21</span>가지</span></h2>
     <p>제목을 누르면 펼쳐져요. 영수증을 뽑으셨다면 내게 해당하는 항목에 형광펜이 칠해져 있을 거예요.</p>
     <div class="filter" role="group" aria-label="보기 방식">
       <button type="button" id="f-all" aria-pressed="true">전체 보기</button>
@@ -663,7 +700,7 @@ td b { font-weight: 800; }
         <tr><td>전통시장</td><td class="n">40%</td></tr>
         <tr><td>대중교통</td><td class="n">40%</td></tr>
       </table></div>
-      <p>문턱(25%)은 공제율이 낮은 신용카드 사용액에서 먼저 빠져요. 그리고 결제한 순서가 아니라 <b>1년 합계</b>로 계산한다는 것도 기억해두세요.</p>
+      <p>공제가 안 되는 25% 구간은 공제율이 낮은 신용카드 사용액부터 먼저 채워져요. 그리고 결제한 순서가 아니라 <b>1년 합계</b>로 계산한다는 것도 기억해두세요.</p>
       <h4>올해 한도</h4>
       <p>올해부터 기본공제 대상 자녀·손자녀 수에 따라 기본한도가 늘어나요.</p>
       <div class="tw"><table>
@@ -704,7 +741,7 @@ td b { font-weight: 800; }
         <li>시설 이용료의 30%예요. PT 같은 강습비는 제외고, 이용료랑 구분이 안 되면 결제액의 절반만 인정돼요</li>
       </ul>
       <h4>맞벌이는 누구 카드로?</h4>
-      <p>무조건 소득이 높은 사람 카드로 몰아주는 게 정답은 아니에요. 소득이 낮은 쪽은 문턱(25%)을 쉽게 넘길 수 있고, 높은 쪽은 세율이 높아서 같은 공제액이어도 세금이 더 많이 줄거든요. 한 사람이 이미 한도를 채웠다면 나머지는 다른 사람 카드로 쓰는 게 유리해요.</p>
+      <p>무조건 소득이 높은 사람 카드로 몰아주는 게 정답은 아니에요. 소득이 낮은 쪽은 총급여의 25%를 쉽게 넘길 수 있고, 높은 쪽은 세율이 높아서 같은 공제액이어도 세금이 더 많이 줄거든요. 한 사람이 이미 한도를 채웠다면 나머지는 다른 사람 카드로 쓰는 게 유리해요.</p>
       <h4>배우자가 올해 퇴직·폐업했다면</h4>
       <p>배우자 소득이 줄었다면 배우자 카드 사용액을 내 것에 합칠 수 있는지 꼭 확인해보세요. 배우자의 연간 소득금액이 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)라면, 배우자 기본공제 150만 원이랑 <b>배우자 카드 사용액 합산</b>을 같이 챙길 수 있어요.</p>
       <div class="calcbox">
@@ -739,6 +776,8 @@ td b { font-weight: 800; }
       </table></div>
       <h4>신청은 이렇게</h4>
       <p>은행 앱이나 영업점에서 소득공제 대상으로 등록되어 있는지 확인해보세요. 안 되어 있다면 무주택확인서를 내셔야 해요. 법정 기한은 다음 해 2월 말까지지만, 간소화 자료에 반영되려면 12월 안에 미리 해두시는 걸 추천드려요.</p>
+      <h4>12월에 더 넣는다면</h4>
+      <p>올해 넣은 돈이 300만 원이 안 된다면 12월에 더 넣어서 한도를 채울 수 있어요. 잔액이 1,500만 원 미만이면 한 번에 넣을 수 있고, 그 이상이면 한 달에 50만 원(청년 주택드림 청약통장은 100만 원)까지예요.</p>
       <h4>청년 주택드림 청약통장</h4>
       <p>만 19~34세 무주택 청년이라면 가입이나 전환도 검토해보세요. 최대 연 4.5% 금리에 소득공제도 똑같이 되거든요. 국토교통부가 올해 10월에 가입 소득기준을 연 5,000만 원에서 7,000만 원 이하로 넓힌다고 발표했으니, 예전에 소득 때문에 못 하셨다면 은행에서 다시 확인해보세요!</p>
       <p class="warn">청약통장은 절세만을 위한 상품이 아니에요. 중간에 해지하면 공제받은 세금을 다시 낼 수 있으니 청약 계획이랑 자금 상황을 같이 보세요.</p>
@@ -957,7 +996,7 @@ td b { font-weight: 800; }
         <li>건강기능식품</li>
         <li>해외 병원비, 간병인 비용</li>
       </ul>
-      <p class="small">맞벌이라면 소득이 낮은 쪽이 3% 문턱을 넘기 쉬워요. 다만 실제로 돈을 낸 사람 기준이라, 이미 쓴 병원비를 마음대로 넘길 수는 없어요.</p>
+      <p class="small">맞벌이라면 소득이 낮은 쪽이 총급여의 3%를 넘기 쉬워요. 다만 실제로 돈을 낸 사람 기준이라, 이미 쓴 병원비를 마음대로 넘길 수는 없어요.</p>
     </div>
   </details>
 
@@ -1138,7 +1177,8 @@ td b { font-weight: 800; }
 <!-- ───────── 체크리스트 ───────── -->
 <section id="todo">
   <div class="sec">
-    <h2>체크리스트</h2>
+    <p class="step">5단계</p>
+    <h2>올해, 다음 달 <span class="nw">할 일 체크리스트</span></h2>
     <p>체크한 건 이 기기에 저장돼요. 하나씩 지워가 보세요!</p>
   </div>
   <div class="sheet">
@@ -1234,7 +1274,7 @@ var YE = (function () {
     return 45;
   }
 
-  // 카드 소득공제 계산. 문턱(총급여 25%)은 공제율 낮은 신용카드 사용분에서 먼저 뺀다.
+  // 카드 소득공제 계산. 공제가 시작되는 금액 T(총급여의 25%)는 공제율 낮은 신용카드 사용분에서 먼저 뺀다.
   function cardCalc(pay, kids, credit, debit) {
     var T = pay * 0.25, total = credit + debit, limit = cardLimit(pay, kids);
     var cOver = Math.max(0, credit - T);
@@ -1272,12 +1312,19 @@ var YE = (function () {
     return (r % 1 === 0 ? r : r.toFixed(1)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
+  function comma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  // 소득공제액(만원)이 줄여주는 세금(원). 세율 구간(%)에 지방소득세 10%를 더하고 10원 단위로.
+  function taxCut(dedMan, rate) { return Math.round(dedMan * 10000 * rate / 100 * 1.1 / 10) * 10; }
+
   /* 내 상황 → 챙길 것.
-     S = { pay: number|null, home: 'rent'|'jeonse'|'own'|'none', kids: 0|1|2, f: { key: true } } */
+     S = { pay: number|null, home: 'rent'|'jeonse'|'own'|'none', kids: 0|1|2, f: { key: true },
+           a: { chungyak, pension, med } }  ← a는 올해 지금까지 넣은·쓴 금액(만원). 안 적으면 없음. */
   function buildItems(S, opt) {
     var pay = (typeof S.pay === 'number' && S.pay > 0) ? S.pay : null;
-    var f = S.f || {}, kids = S.kids | 0;
-    var free = [], dec = [], doc = [], out = [];
+    var f = S.f || {}, kids = S.kids | 0, A = S.a || {};
+    var free = [], dec = [], doc = [], out = [], amts = [];
+    var amt = function (k) { var v = A[k]; return (typeof v === 'number' && v > 0) ? v : null; };
 
     if (opt && opt.previewOver) {
       free.push({ id: 'preview', t: '미리 낸 세금부터 확인하기', e: '', ref: 'g-cap', d: [
@@ -1322,10 +1369,27 @@ var YE = (function () {
     }
     if (f.chungyak) {
       if (pay === null || pay <= 7000) {
-        free.push({ id: 'chungyak', t: '청약통장 소득공제', e: '납입액의 40% (최대 120만 원)', ref: 'g-chungyak', d: [
+        var ca = amt('chungyak');
+        var cy = { id: 'chungyak', t: '청약통장 소득공제', e: '납입액의 40% (최대 120만 원)', ref: 'g-chungyak', d: [
           '무주택 세대의 세대주 또는 세대주의 배우자만 받을 수 있어요.',
-          '은행 앱에서 소득공제 대상 등록(무주택확인서)이 되어 있는지 확인해보세요.',
-          '올해 납입액이 300만 원이 안 된다면 12월에 더 넣는 것도 방법이에요.' ] });
+          '은행 앱에서 소득공제 대상 등록(무주택확인서)이 되어 있는지 확인해보세요.' ] };
+        if (ca === null) cy.d.push('올해 납입액이 300만 원이 안 된다면 12월에 더 넣는 것도 방법이에요.');
+        else {
+          amts.push({ k: '청약통장 납입', v: ca, o: 0 });
+          var cDed = Math.min(ca, 300) * 0.4, cLeft = Math.max(0, 300 - ca);
+          cy.e = '소득공제 ' + won(cDed) + '만 원';
+          if (cLeft <= 0) {
+            cy.d.unshift('올해 ' + won(ca) + '만 원 넣으셨으니 한도 300만 원을 다 채우셨어요! 더 넣어도 올해 공제는 안 늘어나요.');
+          } else {
+            var cMore = cLeft * 0.4, cRate = pay === null ? null : estRate(pay);
+            cy.d.unshift(
+              '올해 ' + won(ca) + '만 원 넣으셨으니 소득공제는 ' + won(cDed) + '만 원이에요. 한도 300만 원까지 ' + won(cLeft) + '만 원 남았어요.',
+              '12월에 ' + won(cLeft) + '만 원을 더 넣으면 소득공제가 ' + won(cMore) + '만 원 늘어요.' +
+                (cRate === null ? '' : ' 세금으로는 약 ' + comma(taxCut(cMore, cRate)) + '원이에요(세율 ' + cRate + '% 구간으로 어림).'),
+              '여윳돈일 때만 더 넣으세요! 중간에 해지하면 공제받은 세금을 다시 낼 수 있어요.');
+          }
+        }
+        free.push(cy);
       } else out.push('청약통장 소득공제 (총급여 7,000만 원 이하만)');
     }
     if (f.spouse0) {
@@ -1358,22 +1422,40 @@ var YE = (function () {
         '감면신청서를 회사에 냈는지 확인해보세요. 안 내셨다면 지금 바로 제출!',
         '예전에 놓친 해는 경정청구로 돌려받을 수 있어요.' ] });
     }
+    var ma = (f.med || f.preg || f.pmed) ? amt('med') : null, medNote = null, medE = null;
+    if (ma !== null) {
+      amts.push({ k: '병원비', v: ma, o: 2 });
+      if (pay !== null) {
+        var mT = pay * 0.03, mOver = ma - mT;
+        if (mOver > 0) {
+          medE = '세액공제 약 ' + won(mOver * 0.15) + '만 원';
+          medNote = ['총급여의 3%인 ' + won(mT) + '만 원을 넘으셨어요! 넘은 ' + won(mOver) + '만 원의 15%, 약 ' + won(mOver * 0.15) + '만 원이 세금에서 빠져요.' + (f.preg ? ' 난임시술비는 30%라 더 커져요.' : ''),
+            '올해는 이미 3%를 넘겼으니, 어차피 받을 치료가 있다면 12월 안에 받는 게 유리해요.'];
+        } else if (mOver === 0) {
+          medNote = ['총급여의 3%인 ' + won(mT) + '만 원을 딱 채우셨어요. 지금부터 쓰는 병원비는 15%가 세금에서 빠져요.'];
+        } else {
+          medNote = ['총급여의 3%인 ' + won(mT) + '만 원을 넘어야 공제가 시작돼요. 올해 ' + won(ma) + '만 원 쓰셨으니 아직 ' + won(-mOver) + '만 원이 모자라요.',
+            '시력교정이나 치아교정처럼 급하지 않은 큰 치료는 한 해에 몰아서 받아야 3%를 넘기기 쉬워요.'];
+        }
+      }
+    }
+    var medTop = function (it) { if (medNote) { it.d = medNote.concat(it.d); medNote = null; } return it; };
     if (f.med) {
-      free.push({ id: 'med', t: '의료비 세액공제', e: (pay === null ? '총급여의 3%' : won(pay * 0.03) + '만 원') + ' 넘게 쓴 금액의 15%', ref: 'g-med', d: [
+      free.push(medTop({ id: 'med', t: '의료비 세액공제', e: medE || ((pay === null ? '총급여의 3%' : won(pay * 0.03) + '만 원') + ' 넘게 쓴 금액의 15%'), ref: 'g-med', d: [
         '시력교정술, 치과 치료, 스케일링, 건강검진도 포함이에요.',
         '안경·콘택트렌즈는 1인당 50만 원까지예요. 간소화에 잘 안 떠서 안경점 영수증을 따로 챙기셔야 해요.',
-        '실손보험으로 돌려받은 금액은 빼고 계산하세요.' ] });
+        '실손보험으로 돌려받은 금액은 빼고 계산하세요.' ] }));
     }
     if (f.preg) {
-      free.push({ id: 'preg', t: '임신·출산·난임 의료비', e: '난임시술 30% · 그 외 15%', ref: 'g-med', d: [
+      free.push(medTop({ id: 'preg', t: '임신·출산·난임 의료비', e: '난임시술 30% · 그 외 15%', ref: 'g-med', d: [
         '임신 중 검사, 분만 비용, 산후조리원(출산 1회당 200만 원까지)이 의료비에 들어가요.',
-        '난임시술비는 일반 의료비랑 구분해서 영수증을 받아두세요.' ] });
+        '난임시술비는 일반 의료비랑 구분해서 영수증을 받아두세요.' ] }));
     }
     if (f.pmed) {
-      free.push({ id: 'pmed', t: '부모님 의료비', e: '나이·소득 상관없이 15%', ref: 'g-med', d: [
+      free.push(medTop({ id: 'pmed', t: '부모님 의료비', e: '나이·소득 상관없이 15%', ref: 'g-med', d: [
         '부모님이 60세 미만이거나 소득이 있으셔도, 내가 부양하면서 실제로 낸 병원비는 공제돼요.',
         '만 65세 이상 부모님 의료비는 한도가 없어요.',
-        '다른 형제가 부모님 기본공제를 받고 있다면 내가 낸 병원비여도 공제가 안 돼요.' ] });
+        '다른 형제가 부모님 기본공제를 받고 있다면 내가 낸 병원비여도 공제가 안 돼요.' ] }));
     }
     if (f.gym) {
       if (pay === null || pay <= 7000) {
@@ -1394,8 +1476,8 @@ var YE = (function () {
         '간소화 서비스 교육비 항목에서 확인하세요.' ] });
     }
 
-    dec.push({ id: 'card', t: '남은 12월, 어떤 카드로 쓸지', e: pay === null ? '문턱은 총급여의 25%' : '문턱 ' + won(pay * 0.25) + '만 원', ref: 'calc', d: [
-      '올해 카드 사용액이 문턱을 넘었는지에 따라 답이 달라져요.',
+    dec.push({ id: 'card', t: '남은 12월, 어떤 카드로 쓸지', e: '총급여의 25% 넘게 쓴 금액부터 공제', ref: 'calc', d: [
+      '올해 카드 사용액이 ' + (pay === null ? '총급여의 25%를' : won(pay * 0.25) + '만 원(총급여의 25%)을') + ' 넘었는지에 따라 답이 달라져요.',
       '아래 카드 계산기에 지금까지 쓴 금액을 넣으면 바로 알려드려요.' ] });
     dec.push({ id: 'gohyang', t: '고향사랑기부 10만 원', e: '전액 세액공제 + 답례품 3만 원', ref: 'g-gohyang', d: [
       '결정세액이 남아 있을 때만 의미가 있어요. 올해 못 쓴 공제는 내년으로 안 넘어가거든요.',
@@ -1409,11 +1491,33 @@ var YE = (function () {
     }
     if (f.pension) {
       var pr = pay === null ? '13.2~16.5%' : (pay <= 5500 ? '16.5%' : '13.2%');
-      dec.push({ id: 'pension', t: '연금저축·IRP 더 넣을지', e: '넣은 돈의 ' + pr, ref: 'g-pension', d: [
-        '연금저축 600만 원, IRP까지 합쳐서 900만 원이 한도예요.',
-        '미리보기에서 낼 세금이 남을 때만, 그 세금을 없앨 만큼만 넣으세요.',
-        '55세 전에 빼면 불이익이 커요. 내 집 마련이나 목돈 쓸 일이 있으시면 신중하게!',
-        '12월 31일까지 입금 완료. 금융사 마감시간도 확인하세요.' ] });
+      var pa = amt('pension'), pq = pay === null ? null : (pay <= 5500 ? 0.165 : 0.132);
+      if (pa !== null) amts.push({ k: '연금저축·IRP 납입', v: pa, o: 1 });
+      if (pa !== null && pa >= 900) {
+        // 한도를 다 채웠으면 더 결정할 게 없으니 '이미 챙긴 것' 쪽으로
+        free.push({ id: 'pension', t: '연금저축·IRP는 한도를 다 채우셨어요', e: pq === null ? '넣은 돈의 ' + pr : '세액공제 약 ' + won(900 * pq) + '만 원', ref: 'g-pension', d: [
+          '올해 ' + won(pa) + '만 원 넣으셨으니 한도 900만 원을 다 채우셨어요! 더 넣어도 올해 세액공제는 안 늘어나요.',
+          '연금저축 계좌에만 넣으셨다면 600만 원까지만 인정돼요. 나머지 300만 원은 IRP여야 해요.',
+          '낼 세금(결정세액)이 공제액보다 적으면 그만큼만 돌려받아요.' ] });
+      } else {
+        var pn = { id: 'pension', t: '연금저축·IRP 더 넣을지', e: '넣은 돈의 ' + pr, ref: 'g-pension', d: [
+          '연금저축 600만 원, IRP까지 합쳐서 900만 원이 한도예요.',
+          '미리보기에서 낼 세금이 남을 때만, 그 세금을 없앨 만큼만 넣으세요.',
+          '55세 전에 빼면 불이익이 커요. 내 집 마련이나 목돈 쓸 일이 있으시면 신중하게!',
+          '12월 31일까지 입금 완료. 금융사 마감시간도 확인하세요.' ] };
+        if (pa !== null) {
+          var pLeft = 900 - pa;
+          if (pq === null) {
+            pn.d[0] = '올해 ' + won(pa) + '만 원 넣으셨으니 한도 900만 원까지 ' + won(pLeft) + '만 원 남았어요.';
+          } else {
+            pn.e = '지금까지 약 ' + won(pa * pq) + '만 원 공제';
+            pn.d[0] = '올해 ' + won(pa) + '만 원 넣으셨으니 세액공제는 약 ' + won(pa * pq) + '만 원이에요' + (pa > 600 ? '(600만 원 넘는 금액이 IRP에 들어 있을 때)' : '') +
+              '. 한도 900만 원까지 ' + won(pLeft) + '만 원 남았고, 다 채우면 약 ' + won(pLeft * pq) + '만 원이 더 공제돼요.';
+          }
+          pn.d.splice(1, 0, pa >= 600 ? '지금부터 넣는 돈은 IRP로 넣어야 공제돼요. 연금저축 계좌만으로는 600만 원까지거든요.' : '연금저축 계좌만으로는 600만 원까지예요. 그 이상은 IRP로 넣어야 공제돼요.');
+        }
+        dec.push(pn);
+      }
     }
 
     doc.push({ id: 'docs', t: '간소화 서비스에 안 뜨는 영수증', e: '1월 중순 개통', ref: 'g-miss', d: [
@@ -1441,12 +1545,13 @@ var YE = (function () {
       { key: 'dec', title: '12월 31일 전에 결정할 것', sub: '새로 돈이 나가는 것들이라, 미리보기로 결정세액을 본 다음에 정하세요.', items: dec },
       { key: 'doc', title: '1~2월에 챙길 서류', sub: '간소화 서비스에 안 뜨는 건 직접 챙겨서 내셔야 해요.', items: doc }
     ];
+    amts.sort(function (x, y) { return x.o - y.o; });
     var refs = {}, count = 0;
     groups.forEach(function (g) { g.items.forEach(function (it) { refs[it.ref] = true; count++; }); });
-    return { groups: groups, out: out, refs: refs, count: count, pay: pay };
+    return { groups: groups, out: out, refs: refs, count: count, pay: pay, amts: amts };
   }
 
-  return { cardLimit: cardLimit, earnedDeduction: earnedDeduction, estRate: estRate, cardCalc: cardCalc, buildItems: buildItems, won: won };
+  return { cardLimit: cardLimit, earnedDeduction: earnedDeduction, estRate: estRate, cardCalc: cardCalc, buildItems: buildItems, won: won, comma: comma, taxCut: taxCut };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = YE;
 
@@ -1498,9 +1603,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   }
   $$('.barcode[data-code]').forEach(function (el) { barcode(el, el.getAttribute('data-code')); });
 
-  /* ── 첫 화면 목차의 개수 ── */
-  $('#n-chg').textContent = $$('#chg li').length;
-  $('#n-doc').textContent = $$('#docs .doc').length;
+  /* ── 달라진 것·필수 개념 개수(첫 화면 순서 안내와 섹션 제목) ── */
+  var counts = { chg: $$('#chg li').length, doc: $$('#docs .doc').length };
+  $$('[data-n]').forEach(function (el) { el.textContent = counts[el.getAttribute('data-n')]; });
 
   /* ── 칩(하나만 고르기 / 여러 개 고르기) ── */
   function single(group, val) {
@@ -1513,13 +1618,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   var cPay = $('#c-pay'), cKids = $('[data-single="c-kids"]'), cCredit = $('#c-credit'), cDebit = $('#c-debit'), cMore = $('#c-more');
   var lastSyncPay = null;
 
+  /* 금액 메모: 청약·연금·병원비를 고른 사람에게만 그 줄을 보여준다 (안 적어도 됨) */
+  var amtsBox = $('#amts'), AMT = { chungyak: ['chungyak'], pension: ['pension'], med: ['med', 'preg', 'pmed'] };
+  function pressed(k) { var c = $('.chip[data-f="' + k + '"]', form); return !!c && c.getAttribute('aria-pressed') === 'true'; }
+  function syncAmts() {
+    var any = false;
+    $$('.amt', amtsBox).forEach(function (row) {
+      var on = AMT[row.getAttribute('data-a')].some(pressed);
+      row.hidden = !on; if (on) any = true;
+    });
+    amtsBox.hidden = !any;
+  }
+  function readAmts() {
+    var a = {};
+    $$('.amt', amtsBox).forEach(function (row) { if (!row.hidden) { var v = num($('input', row)); if (v) a[row.getAttribute('data-a')] = v; } });
+    return a;
+  }
+
   function readState() {
     var f = {};
     $$('.chip[data-f]', form).forEach(function (c) { if (c.getAttribute('aria-pressed') === 'true' && !c.closest('[hidden]')) f[c.getAttribute('data-f')] = true; });
-    return { pay: num(payEl), home: singleVal(homeG) || 'none', kids: parseInt(singleVal(kidsG) || '0', 10), f: f };
+    return { pay: num(payEl), home: singleVal(homeG) || 'none', kids: parseInt(singleVal(kidsG) || '0', 10), f: f, a: readAmts() };
   }
   function saveForm() {
-    var s = readState(); store.set('form', { pay: s.pay, home: singleVal(homeG), kids: singleVal(kidsG), f: Object.keys(s.f) });
+    var s = readState(), a = {};
+    $$('.amt input', amtsBox).forEach(function (i) { var v = num(i); if (v) a[i.closest('.amt').getAttribute('data-a')] = v; });
+    store.set('form', { pay: s.pay, home: singleVal(homeG), kids: singleVal(kidsG), f: Object.keys(s.f), a: a });
   }
   function syncCalcFromForm() {
     var p = num(payEl);
@@ -1544,9 +1668,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   $$('.chips.multi', form).forEach(function (g) {
     g.addEventListener('click', function (e) {
       var c = e.target.closest('.chip'); if (!c) return;
-      c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); saveForm();
+      c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); syncAmts(); saveForm();
     });
   });
+  $$('.amt input', amtsBox).forEach(function (i) { bindNum(i, saveForm); });
 
   var wrap = $('#receipt-wrap'), rc = $('#receipt'), lastResult = null;
 
@@ -1558,6 +1683,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     h += '<div class="rcpt-h"><p class="shop made">-뿅글이 제작-</p><h3>뿅아리 맞춤 영수증</h3></div><hr class="dash">';
     h += '<div class="row"><span class="k">발행일</span><span class="dots"></span><span class="v">' + date + '</span></div>';
     h += '<div class="row"><span class="k">총급여</span><span class="dots"></span><span class="v">' + (R.pay === null ? '안 넣음' : won(R.pay) + '만 원') + '</span></div>';
+    R.amts.forEach(function (x) { h += '<div class="row"><span class="k">' + esc(x.k) + '</span><span class="dots"></span><span class="v">' + won(x.v) + '만 원</span></div>'; });
     h += '<div class="row"><span class="k">챙길 것</span><span class="dots"></span><span class="v">' + R.count + '건</span></div>';
     R.groups.forEach(function (g) {
       if (!g.items.length) return;
@@ -1572,7 +1698,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
       h += '</div>';
     });
     if (R.out.length) h += '<p class="out"><b>내 총급여로는 안 되는 것</b><br>' + R.out.map(esc).join('<br>') + '</p>';
-    if (R.pay === null) h += '<p class="out">총급여를 넣으시면 공제율이랑 문턱 금액까지 내 숫자로 계산해 드려요.</p>';
+    if (R.pay === null) h += '<p class="out">총급여를 넣으시면 공제율이랑 공제 금액까지 내 숫자로 계산해 드려요.</p>';
     h += '<hr class="dbl"><div class="total"><span>합계</span><b>챙길 것 ' + R.count + '건</b></div><div class="barcode" id="rc-bar"></div>';
     h += '<button type="button" class="btn ghost" id="copy">영수증 글로 복사하기</button><p class="toast" id="toast" role="status"></p>';
     h += '<p class="thanks">상황이 바뀌면 위에서 다시 뽑으시면 돼요.</p>';
@@ -1620,7 +1746,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
 
   function receiptText() {
     if (!lastResult) return '';
-    var L = ['[2026 연말정산] 뿅아리 맞춤 영수증', '총급여 ' + (lastResult.pay === null ? '안 넣음' : won(lastResult.pay) + '만 원') + ' / 챙길 것 ' + lastResult.count + '건', ''];
+    var L = ['[2026 연말정산] 뿅아리 맞춤 영수증', '총급여 ' + (lastResult.pay === null ? '안 넣음' : won(lastResult.pay) + '만 원') + ' / 챙길 것 ' + lastResult.count + '건'];
+    if (lastResult.amts.length) L.push(lastResult.amts.map(function (x) { return x.k + ' ' + won(x.v) + '만 원'; }).join(' / '));
+    L.push('');
     lastResult.groups.forEach(function (g) {
       if (!g.items.length) return;
       L.push('■ ' + g.title);
@@ -1651,7 +1779,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     var kids = parseInt(singleVal(cKids) || '0', 10);
     store.set('calc', { pay: pay, kids: kids, credit: num(cCredit), debit: num(cDebit), more: num(cMore) });
     if (pay === null || pay <= 0) { out.innerHTML = '<p class="empty">총급여와 카드 사용액을 넣으면 계산서가 나와요.</p>'; return; }
-    if (credit + debit <= 0) { out.innerHTML = '<p class="empty">문턱은 ' + won(pay * 0.25) + '만 원이에요. 올해 쓴 카드 금액을 넣어보세요.</p>'; return; }
+    if (credit + debit <= 0) { out.innerHTML = '<p class="empty">총급여와 카드 사용액을 넣으면 계산서가 나와요.</p>'; return; }
     var r = YE.cardCalc(pay, kids, credit, debit);
     var rate = rateOverride || YE.estRate(pay);
     var tax = function (ded) { return Math.round(ded * 10000 * rate / 100 * 1.1 / 10) * 10; };
@@ -1660,10 +1788,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     var max = Math.max(r.total, r.creditOnlyFull) * 1.06, pT = r.T / max * 100, pF = r.creditOnlyFull / max * 100;
     var h = '<hr class="dash">';
     h += '<div class="gauge" aria-hidden="true"><i style="width:' + Math.min(100, r.total / max * 100).toFixed(1) + '%"></i>' +
-      '<div class="tick a' + (pT < 16 ? ' edge-l' : '') + '" style="left:' + pT.toFixed(1) + '%"><span>문턱 ' + won(Math.round(r.T)) + '만</span></div>' +
+      '<div class="tick a' + (pT < 16 ? ' edge-l' : '') + '" style="left:' + pT.toFixed(1) + '%"><span>공제 시작 ' + won(Math.round(r.T)) + '만</span></div>' +
       '<div class="tick b edge" style="left:' + pF.toFixed(1) + '%"><span>신용카드만 써도 한도 ' + won(Math.round(r.creditOnlyFull)) + '만</span></div></div>';
     h += row('올해 카드 사용액', W(r.total));
-    h += row('문턱 (총급여의 25%)', W(r.T));
+    h += row('공제 시작 (총급여의 25%)', W(r.T));
     h += row('신용카드분 × 15%', W(r.cDed));
     h += row('체크·현금분 × 30%', W(r.dDed));
     h += row('내 한도 (자녀 ' + (kids >= 2 ? '2명 이상' : kids + '명') + ')', W(r.limit));
@@ -1675,17 +1803,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
 
     var vb, vp, vc = '';
     if (r.status === 'under') {
-      vb = '아직 문턱 전이에요';
-      vp = '올해 쓴 금액이 문턱(' + W(r.T) + ')까지 ' + W(r.gapToT) + ' 남았어요. 12월에 그보다 더 쓸 게 아니라면 어떤 카드를 써도 공제는 0원이거든요. 그냥 혜택 좋은 신용카드 쓰세요! 문턱 채우겠다고 더 쓰는 건 순서가 반대예요.';
+      vb = '아직 공제가 시작되기 전이에요';
+      vp = '카드 공제는 총급여의 25%(' + W(r.T) + ')를 넘게 쓴 금액부터 시작되는데, 거기까지 ' + W(r.gapToT) + ' 남았어요. 12월에 그보다 더 쓸 게 아니라면 어떤 카드를 써도 공제는 0원이거든요. 그냥 혜택 좋은 신용카드 쓰세요! 공제받겠다고 더 쓰는 건 순서가 반대예요.';
     } else if (r.status === 'full') {
       vb = '한도를 이미 다 채우셨어요'; vc = ' stop';
       vp = '더 써도 기본 공제는 안 늘어나요. 남은 12월은 혜택 좋은 신용카드로 쓰시면 돼요. 전통시장·대중교통' + (pay <= 7000 ? '·문화체육' : '') + '은 한도가 따로 ' + (pay <= 7000 ? 300 : 200) + '만 원 더 있어요.';
     } else if (r.creditGap > 0) {
       vb = '신용카드 조금 더, 그다음부터 체크카드'; vc = ' go';
-      vp = '신용카드 사용액이 문턱보다 ' + W(r.creditGap) + ' 적어요. 거기까지는 신용카드로 써도 체크카드랑 공제 효과가 똑같거든요. 그 뒤부터는 체크카드·현금영수증이 2배 유리해요. 한도까지는 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요.';
+      vp = '신용카드로 쓴 금액이 공제가 시작되는 ' + W(r.T) + '보다 ' + W(r.creditGap) + ' 적어요. 거기까지는 신용카드로 써도 체크카드랑 공제 효과가 똑같거든요. 그 뒤부터는 체크카드·현금영수증이 2배 유리해요. 한도까지는 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요.';
     } else {
       vb = '지금부터는 체크카드·현금영수증이에요'; vc = ' go';
-      vp = '문턱은 넘으셨어요. 이제 쓰는 돈은 전부 공제되는데 신용카드는 15%, 체크카드·현금영수증은 30%예요. 한도까지는 체크카드로 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요. 그렇다고 일부러 더 쓰시면 안 돼요!';
+      vp = '공제가 시작되는 ' + W(r.T) + '은 넘으셨어요. 이제 쓰는 돈은 전부 공제되는데 신용카드는 15%, 체크카드·현금영수증은 30%예요. 한도까지는 체크카드로 약 ' + W(Math.ceil(r.needDebit)) + ' 남았어요. 그렇다고 일부러 더 쓰시면 안 돼요!';
     }
     h += '<div class="verdict' + vc + '"><b>' + vb + '</b><p>' + vp + '</p></div>';
 
@@ -1751,7 +1879,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
       if (f.home) single(homeG, f.home);
       if (f.kids !== null && f.kids !== undefined) { single(kidsG, f.kids); kidMore.hidden = !(parseInt(f.kids, 10) >= 1); }
       (f.f || []).forEach(function (k) { var c = $('.chip[data-f="' + k + '"]', form); if (c) c.setAttribute('aria-pressed', 'true'); });
+      Object.keys(f.a || {}).forEach(function (k) { var i = $('.amt[data-a="' + k + '"] input', amtsBox); if (i) setNum(i, f.a[k]); });
     }
+    syncAmts();
     var c = store.get('calc');
     if (c) {
       if (c.pay) setNum(cPay, c.pay); if (c.credit) setNum(cCredit, c.credit); if (c.debit) setNum(cDebit, c.debit); if (c.more) setNum(cMore, c.more);
