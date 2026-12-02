@@ -101,12 +101,11 @@ hr.dbl { border-top: 4px double var(--ink); }
 .hero .rc { padding-left: 22px; padding-right: 22px; }
 .shop { text-align: center; font-family: var(--rcpt); font-weight: 700; font-size: 15px; letter-spacing: .5em; text-indent: .5em; }
 .shop.made { letter-spacing: .16em; text-indent: .16em; }
-.hello { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--line); font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.hello { margin-top: 20px; padding-top: 14px; border-top: 1.5px dashed var(--line); font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 .hello p + p { margin-top: 8px; }
 .hello b { color: var(--ink); font-weight: 800; }
 .hero h1 { font-size: clamp(46px, 14.2vw, 78px); line-height: .98; letter-spacing: -.045em; margin-top: 4px; }
 .hero h1 span { display: block; }
-.hero .lead { font-size: 16px; font-weight: 600; margin-top: 14px; color: var(--ink-2); }
 .hero .stamp { position: absolute; right: 18px; top: 70px; z-index: 2; }
 /* 목차: 일정 줄과 헷갈리지 않게 누르는 버튼 모양으로 */
 .toc-h { text-align: center; font-family: var(--rcpt); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .4em; text-indent: .4em; margin-bottom: 10px; }
@@ -118,8 +117,9 @@ hr.dbl { border-top: 4px double var(--ink); }
 .toc a.toc-main b { font-size: 18px; }
 .toc a.toc-main span { color: rgba(255, 255, 255, .78); }
 .toc a.toc-main:hover, .toc a.toc-main:focus-visible { background: #000; }
-.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-.toc-grid > * { min-width: 0; }
+.toc-list { display: grid; gap: 8px; margin-top: 8px; }
+.toc-list a b { white-space: nowrap; }
+.toc a i { font-style: normal; }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--rcpt); }
 .total span { font-size: 15px; font-weight: 700; }
 .total b { font-family: var(--font); font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
@@ -150,6 +150,7 @@ hr.dbl { border-top: 4px double var(--ink); }
 .sub { color: var(--muted); font-size: 14px; }
 .small { font-size: 13px; color: var(--muted); }
 .gap { margin-top: 14px; }
+.nw { white-space: nowrap; }
 
 /* 누구나 알아야 할 4가지 */
 .four { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: four; }
@@ -168,21 +169,27 @@ hr.dbl { border-top: 4px double var(--ink); }
 .keep { margin-top: 12px; padding: 12px 14px; background: var(--paper-2); border-radius: 8px; font-size: 14px; }
 .keep b { font-weight: 800; }
 
-/* ───────── 내 상황 체크 ───────── */
-.q { padding: 16px 0 4px; border-top: 1.5px dashed var(--line); }
-.q:first-of-type { border-top: 0; padding-top: 6px; }
-.q-h { font-size: 16px; font-weight: 800; }
-.q-h small { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: 6px; }
-.q-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 8px; padding: 9px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--ink); text-align: left; }
-.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.multi .chip[aria-pressed="true"]::before { content: "✓ "; }
-.chip.sm { padding: 7px 10px; font-size: 13px; border-color: var(--line); }
-.chip.sm[aria-pressed="true"] { border-color: var(--ink); }
+/* ───────── 내 상황 체크: 구분선 없이. 제목은 라벨테이프, 선택지는 네모칸에 빨간 펜 체크 + 형광펜 ───────── */
+.q { padding-top: 26px; }
+.q:first-of-type { padding-top: 2px; }
+.q-h { display: inline-block; margin: 0; background: var(--ink); color: #fff; font-family: var(--rcpt); font-size: 14.5px; font-weight: 700; line-height: 1.3; padding: 4px 11px 5px; border-radius: 3px; transform: rotate(-1.2deg); transform-origin: left center; box-shadow: 0 2px 0 rgba(0, 0, 0, .14); }
+.q:nth-of-type(even) .q-h { transform: rotate(.9deg); }
+.q-note { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: 9px; }
+.q-sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 9px; border: 0; background: var(--paper-2); border-radius: 10px 6px 11px 7px; padding: 10px 14px 10px 11px; font-weight: 700; font-size: 14.5px; line-height: 1.25; color: var(--ink); text-align: left; }
+.chip::before { content: ""; flex: none; width: 17px; height: 17px; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); }
+.chip:hover { background: var(--paper-3); }
+.chip[aria-pressed="true"] { background: var(--hl); font-weight: 800; transform: rotate(-.8deg); }
+.chip[aria-pressed="true"]:nth-child(even) { transform: rotate(.7deg); }
+.chip[aria-pressed="true"]::after { content: ""; position: absolute; left: 9px; top: 50%; width: 27px; height: 27px; margin-top: -19px; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><path d='M4 13.5 C7 16 9 19 10.5 22 C13 14 17.5 7.5 23.5 3' fill='none' stroke='%23E0392A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / contain; }
+.chip.sm { padding: 7px 11px; font-size: 13px; gap: 0; border-radius: 8px; }
+.chip.sm::before, .chip.sm[aria-pressed="true"]::after { display: none; }
+.chip.sm[aria-pressed="true"], .chip.sm[aria-pressed="true"]:nth-child(even) { transform: none; }
 .money { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
-.money input { width: 150px; border: 0; border-bottom: 2.5px solid var(--ink); border-radius: 0; background: transparent; padding: 4px 4px 2px; font-family: var(--rcpt); font-weight: 700; font-size: 30px; text-align: right; letter-spacing: -.02em; }
-.money input:focus { outline: none; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.money input { width: 170px; border: 0; border-radius: 10px; background: var(--paper-2); padding: 8px 12px 6px; font-family: var(--rcpt); font-weight: 700; font-size: 30px; text-align: right; letter-spacing: -.02em; }
+.money input:focus { outline: none; background: var(--hl); }
 .money input::placeholder { color: #B5BCB7; }
 .money span { font-weight: 800; font-size: 17px; }
 .btn { width: 100%; margin-top: 18px; padding: 16px 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 17px; }
@@ -222,8 +229,8 @@ hr.dbl { border-top: 4px double var(--ink); }
 .fields label { display: block; font-size: 13.5px; font-weight: 700; }
 .fields label small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
 .fields .in { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
-.fields input { width: 100%; min-width: 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 3px 2px 1px; font-family: var(--rcpt); font-weight: 700; font-size: 22px; text-align: right; }
-.fields input:focus { outline: none; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.fields input { width: 100%; min-width: 0; border: 0; border-radius: 8px; background: var(--paper-2); padding: 7px 10px 5px; font-family: var(--rcpt); font-weight: 700; font-size: 22px; text-align: right; }
+.fields input:focus { outline: none; background: var(--hl); }
 .fields input::placeholder { color: #B5BCB7; }
 .fields .in span { font-size: 13px; font-weight: 700; flex: none; }
 .fields .wide { grid-column: 1 / -1; }
@@ -343,7 +350,6 @@ td b { font-weight: 800; }
       <p class="shop made">-뿅글이 제작-</p>
       <hr class="dbl">
       <h1><span>2026</span><span>연말정산</span><span>완벽 가이드</span></h1>
-      <p class="lead">올해가 끝나기 전에 꼭 챙겨야 할 내 돈</p>
       <div class="hello">
         <p>뿅아리들, 우리는 연봉도 혼인 여부도, 상황이 다 다르잖아요. 그런데 상황에 따라 쓸 수 있는 절세 수단이 참 다르거든요! 원래는 보너스 영상으로 올리려고 했는데, 그러면 내 상황에는 필요 없는 얘기까지 듣게 될 수 있어서요. 그래서 아예 여러분 각자 상황에 맞게, 최적의 연말정산 세팅을 할 수 있도록 이 페이지를 만들어봤습니다. <b>조금 귀찮아도 지금 챙겨두면 내년 2월의 내가 고마워할 거예요. 뿅아리들 파이팅!</b></p>
       </div>
@@ -358,17 +364,16 @@ td b { font-weight: 800; }
       <nav class="toc" aria-label="목차">
         <p class="toc-h">바로가기</p>
         <a class="toc-main" href="#mine"><b>내 상황 맞춤 영수증 뽑기</b><span>해당하는 것만 누르면 챙길 것만 나와요</span></a>
-        <div class="toc-grid">
-          <a href="#changes"><b>올해 달라진 것</b><span id="n-chg">10건</span></a>
-          <a href="#calc"><b>카드 계산기</b><span>신용카드 vs 체크카드</span></a>
-          <a href="#guide"><b>전체 가이드</b><span id="n-doc">21항목</span></a>
-          <a href="#todo"><b>체크리스트</b><span id="n-todo">25개</span></a>
+        <div class="toc-list">
+          <a href="#changes"><b>올해 달라진 것 <i id="n-chg">10</i>가지</b></a>
+          <a href="#calc"><b>남은 기간 체크카드 써야 할까?</b></a>
+          <a href="#guide"><b>연말정산 필수 개념 <i id="n-doc">21</i>가지</b></a>
+          <a href="#todo"><b>올해, 다음 달 할 일 체크리스트</b></a>
         </div>
       </nav>
       <hr class="dbl">
       <div class="total"><span>합계</span><b>13월의 월급</b></div>
       <div class="barcode" data-code="BBYONGGEUL-2026-YEAREND"></div>
-      <p class="thanks">어차피 쓸 돈에서 혜택만 챙기기</p>
     </div>
   </div>
 </header>
@@ -378,17 +383,16 @@ td b { font-weight: 800; }
   <div class="rc card">
     <h3 id="h-three">누구나 알아야 할 3가지</h3>
     <ol class="four">
-      <li><div><b>환급에는 한도가 있어요</b>돌려받는 돈은 1년 동안 월급에서 미리 뗀 세금까지예요. 최종 세금(결정세액)이 이미 0원이라면 연금저축을 더 넣든 기부를 하든 환급은 안 늘어나요.</div></li>
-      <li><div><b>12월 31일이 지나면 못 챙겨요</b>카드 결제, 고향사랑기부, 연금·청약 납입, 혼인신고는 올해 날짜로 찍혀야 올해 공제거든요.</div></li>
-      <li><div id="three-preview"><b>미리보기는 12월 18일까지예요</b>홈택스 → 장려금·연말정산·기부금 → 편리한 연말정산 → 연말정산 미리보기. 예상 결정세액부터 보고 움직이세요!</div></li>
+      <li><div><b>환급에는 한도가 있어요</b>돌려받는 돈은 1년 동안 월급에서 미리 뗀 세금까지예요. 최종 세금(결정세액)이 이미 0원이라면 연금저축을 더 넣든 기부를 하든 환급은 안 늘어납니닷.</div></li>
+      <li><div><b>12월 31일이 지나면 못 챙겨요</b>카드 결제, 고향사랑기부, 연금·청약 납입, 혼인신고는 올해 날짜로 찍혀야 올해 공제 대상이니까 꼭 남은 기간에 챙겨보세요!</div></li>
+      <li><div id="three-preview"><b>미리보기는 12월 18일까지예요</b>홈택스 → 장려금·연말정산·기부금 → 편리한 연말정산 → 연말정산 미리보기를 통해 예상 결정세액을 확인할 수 있으니까 참고해서 움직이세요~!</div></li>
     </ol>
   </div>
 </section>
 
 <aside class="sticky">
-  <h4>뿅글이 한마디</h4>
-  <p>우리의 목표는 연말정산 환급액을 최대화하는 게 아니라 <b>내 자산을 최대화하는 것</b>이에요.</p>
-  <p>연말정산 때문에 불필요하게 소비하거나 무리해서 목돈을 묶을 필요는 없다는 점, 꼭 기억하고 읽어주세요!</p>
+  <h4>연말정산의 목표는?</h4>
+  <p>연말정산 환급액을 최대화하는 게 아니라 <b>내 자산을 최대화하는 것</b>이에요. 연말정산 때문에 불필요하게 소비하거나 무리해서 목돈을 묶을 필요는 없다는 점, 꼭 기억하고 읽어주세요!~~</p>
 </aside>
 
 <nav class="nav" aria-label="바로가기">
@@ -431,9 +435,9 @@ td b { font-weight: 800; }
     <p>해당하는 것만 눌러보세요. 뿅아리가 챙길 것만 영수증으로 뽑아드릴게요!</p>
   </div>
   <div class="sheet">
-    <form class="rc card" id="form" autocomplete="off">
+    <form class="rc zz" id="form" autocomplete="off">
       <div class="q">
-        <label class="q-h" for="pay">올해 총급여<small>대략이어도 돼요</small></label>
+        <label class="q-h" for="pay">올해 총급여</label><span class="q-note">대략이어도 돼요</span>
         <p class="q-sub">세전 연봉에서 비과세(식대 등)를 뺀 금액이에요.</p>
         <div class="money"><input id="pay" type="text" inputmode="numeric" placeholder="4,000" maxlength="7" aria-describedby="pay-h"><span>만 원</span></div>
         <div class="chips" id="pay-quick" aria-label="빠른 입력">
@@ -535,7 +539,7 @@ td b { font-weight: 800; }
           <div class="in" style="max-width:48%"><input id="c-more" type="text" inputmode="numeric" placeholder="100" maxlength="6"><span>만 원</span></div>
         </div>
       </div>
-      <p class="small gap">홈택스 미리보기(1~9월 사용액)랑 카드 앱을 보면 나와요. 세금·공과금·통신비·보험료·해외결제·상품권은 빼고 넣으세요.</p>
+      <p class="small gap">홈택스 미리보기(1~9월 사용액)랑 카드 앱을 보면 나와요. 세금, 공과금, 통신비, 보험료, 해외결제, 상품권은 빼고 넣으세요.</p>
 
       <div id="calc-out"><p class="empty">총급여와 카드 사용액을 넣으면 계산서가 나와요.</p></div>
     </div>
@@ -543,8 +547,7 @@ td b { font-weight: 800; }
 
   <aside class="sticky l">
     <h4>뿅글이 TIP</h4>
-    <p>세율 15% 구간인 사람이 체크카드로 100만 원을 더 써도 실제로 줄어드는 세금은 <b>최대 약 49,500원</b>이에요.</p>
-    <p>연말정산 때문에 소비를 늘리지 마세요. 어차피 쓸 돈에 대한 혜택만 챙기는 게 현명합니다!</p>
+    <p>세율 15% 구간인 사람이 체크카드로 100만 원을 더 써도 실제로 줄어드는 세금은 <b class="nw">최대 약 49,500원</b>이에요. 연말정산 때문에 소비를 늘리지 마세요. 어차피 쓸 돈에 대한 혜택만 챙기는 게 현명합니다!</p>
   </aside>
 </section>
 
@@ -1496,9 +1499,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   $$('.barcode[data-code]').forEach(function (el) { barcode(el, el.getAttribute('data-code')); });
 
   /* ── 첫 화면 목차의 개수 ── */
-  $('#n-chg').textContent = $$('#chg li').length + '건';
-  $('#n-doc').textContent = $$('#docs .doc').length + '항목';
-  $('#n-todo').textContent = $$('.todo input').length + '개';
+  $('#n-chg').textContent = $$('#chg li').length;
+  $('#n-doc').textContent = $$('#docs .doc').length;
 
   /* ── 칩(하나만 고르기 / 여러 개 고르기) ── */
   function single(group, val) {
