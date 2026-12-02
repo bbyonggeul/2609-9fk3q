@@ -108,7 +108,7 @@ hr.dbl { border-top: 4px double var(--ink); }
 .hero h1 span { display: block; }
 .hero .stamp { position: absolute; right: 18px; top: 70px; z-index: 2; }
 /* 첫 화면 순서 안내: 1단계부터 화살표로 이어지는 흐름. 1단계만 매트 초록으로 강조 */
-.flow-h { text-align: center; font-family: var(--rcpt); font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .14em; text-indent: .14em; margin-bottom: 11px; }
+.flow { margin-top: 18px; }
 .flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; }
 .flow li { position: relative; }
 .flow li + li::before { content: ""; position: absolute; left: 31px; top: -16px; width: 12px; height: 15px; pointer-events: none;
@@ -180,6 +180,8 @@ hr.dbl { border-top: 4px double var(--ink); }
 .q:nth-of-type(even) .q-h { transform: rotate(.9deg); }
 .q-note { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: 9px; }
 .q-sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+#sme-more { margin-top: 14px; }
+#sme-more .chips { margin-top: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .chip { position: relative; display: inline-flex; align-items: center; gap: 9px; border: 0; background: var(--paper-2); border-radius: 10px 6px 11px 7px; padding: 10px 14px 10px 11px; font-weight: 700; font-size: 14.5px; line-height: 1.25; color: var(--ink); text-align: left; }
 .chip::before { content: ""; flex: none; width: 17px; height: 17px; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); }
@@ -199,6 +201,7 @@ hr.dbl { border-top: 4px double var(--ink); }
 /* 금액 메모: 청약·연금·병원비를 고르면 그 줄만 생기는 포스트잇 (안 적어도 됨) */
 .amts { margin-top: 16px; background: var(--note); color: var(--note-ink); border-radius: 2px; padding: 14px 14px 8px; transform: rotate(-.5deg); box-shadow: 0 6px 10px rgba(5, 36, 25, .16); }
 .amts-h { font-size: 13px; line-height: 1.5; margin-bottom: 4px; }
+.amts-h > span { display: block; text-wrap: balance; }
 .amts-h b { display: block; font-family: var(--pen); font-weight: 400; font-size: 26px; line-height: 1; margin-bottom: 5px; }
 .amt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 7px 0; }
 .amt label { min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; }
@@ -210,7 +213,6 @@ hr.dbl { border-top: 4px double var(--ink); }
 .amt .in span { font-size: 13px; font-weight: 700; }
 .btn { width: 100%; margin-top: 18px; padding: 16px 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 17px; }
 .btn:active { transform: translateY(1px); }
-.btn.ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); font-size: 14px; padding: 11px 14px; margin-top: 12px; }
 
 /* 맞춤 영수증 */
 #receipt-wrap { margin-top: 26px; }
@@ -237,7 +239,6 @@ hr.dbl { border-top: 4px double var(--ink); }
 .out b { color: var(--ink-2); }
 .print { animation: print 1.1s steps(22) both; }
 @keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-.toast { text-align: center; font-size: 13px; font-weight: 700; color: var(--green); min-height: 1.5em; margin-top: 6px; }
 
 /* ───────── 카드 계산기 ───────── */
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 14px; }
@@ -379,7 +380,6 @@ td b { font-weight: 800; }
       <div class="row due"><span class="k">올해 지출 마감</span><span class="dots"></span><span class="v">12.31 (목)</span></div>
       <hr class="dash">
       <nav class="flow" aria-label="보는 순서">
-        <p class="flow-h">이 순서대로 따라오세요</p>
         <ol>
           <li><a class="on" href="#mine"><span class="st">1단계</span><b>내 상황 맞춤 영수증 뽑기</b></a></li>
           <li><a href="#calc"><span class="st">2단계</span><b>남은 기간 체크카드 써야 할까?</b></a></li>
@@ -474,6 +474,14 @@ td b { font-weight: 800; }
           <button type="button" class="chip" data-f="sme" aria-pressed="false">중소기업 재직</button>
           <button type="button" class="chip" data-f="move" aria-pressed="false">올해 이직·입사·퇴사</button>
         </div>
+        <div id="sme-more" hidden>
+          <p class="q-sub" id="sme-q">감면은 입사 후 5년까지예요. 입사한 해를 골라주세요.</p>
+          <div class="chips" data-single="smeY" role="group" aria-labelledby="sme-q">
+            <button type="button" class="chip sm" data-v="in" aria-pressed="false">2022년 이후</button>
+            <button type="button" class="chip sm" data-v="edge" aria-pressed="false">2021년</button>
+            <button type="button" class="chip sm" data-v="out" aria-pressed="false">2020년 이전</button>
+          </div>
+        </div>
       </div>
       <div class="q">
         <p class="q-h">올해 쓴 돈, 넣은 돈</p>
@@ -489,7 +497,7 @@ td b { font-weight: 800; }
           <button type="button" class="chip" data-f="fund" aria-pressed="false">국민성장펀드 가입</button>
         </div>
         <div class="amts" id="amts" hidden>
-          <p class="amts-h"><b>올해 금액도 적어볼래요?</b><span class="nw">안 적어도 돼요!</span> <span class="nw">적으면 내 숫자로 계산해 드려요.</span></p>
+          <p class="amts-h"><b>올해 금액도 적어볼까요?</b><span>안 적어도 돼요! 적으면 뿅아리 숫자로 더 정밀하게 <span class="nw">계산해 드릴게요.</span></span></p>
           <div class="amt" data-a="chungyak" hidden>
             <label for="a-chungyak">청약통장에 넣은 돈</label>
             <div class="in"><input id="a-chungyak" type="text" inputmode="numeric" placeholder="120" maxlength="5"><span>만 원</span></div>
@@ -1116,6 +1124,8 @@ td b { font-weight: 800; }
       </table></div>
       <ul>
         <li>연 감면 한도 200만 원</li>
+        <li>기간은 취업일(입사일)부터 세요. 5년(또는 3년)이 되는 달까지만 감면되고, 그 뒤로는 대상이 아니에요</li>
+        <li>이직해도 기간은 감면을 처음 받은 회사 취업일부터 이어서 세요. 새 회사에는 신청서를 다시 내야 해요</li>
         <li>회사 규모·업종, 취업 당시 나이 조건을 채워야 해요</li>
         <li>군 복무 기간은 최대 6년까지 나이에서 빼줘요</li>
       </ul>
@@ -1318,7 +1328,7 @@ var YE = (function () {
   function taxCut(dedMan, rate) { return Math.round(dedMan * 10000 * rate / 100 * 1.1 / 10) * 10; }
 
   /* 내 상황 → 챙길 것.
-     S = { pay: number|null, home: 'rent'|'jeonse'|'own'|'none', kids: 0|1|2, f: { key: true },
+     S = { pay: number|null, home: 'rent'|'jeonse'|'own'|'none', kids: 0|1|2, f: { key: true }, smeY: 'in'|'edge'|'out'|null,
            a: { chungyak, pension, med } }  ← a는 올해 지금까지 넣은·쓴 금액(만원). 안 적으면 없음. */
   function buildItems(S, opt) {
     var pay = (typeof S.pay === 'number' && S.pay > 0) ? S.pay : null;
@@ -1417,10 +1427,25 @@ var YE = (function () {
         '회사에서 보육수당을 받으신다면 자녀 1명당 월 20만 원까지 비과세예요(올해 변경).' ] });
     }
     if (f.sme) {
-      free.push({ id: 'sme', t: '중소기업 취업자 소득세 감면', e: '소득세 90% 또는 70% 감면', ref: 'g-sme', d: [
-        '취업 당시 만 15~34세면 5년간 90%, 60세 이상·장애인·경력단절 근로자는 3년간 70%예요(연 200만 원 한도).',
-        '감면신청서를 회사에 냈는지 확인해보세요. 안 내셨다면 지금 바로 제출!',
-        '예전에 놓친 해는 경정청구로 돌려받을 수 있어요.' ] });
+      // 감면기간은 취업일부터 5년(청년)이 되는 달까지. 2026년 귀속 기준으로
+      // smeY: 'in' 2022년 이후 입사(올해 전부) / 'edge' 2021년 입사(5년 되는 달까지) / 'out' 2020년 이전 입사(끝남) / 없음(안 고름)
+      var sy = S.smeY || null;
+      if (sy === 'out') {
+        free.push({ id: 'sme-past', t: '중소기업 감면, 놓친 해가 있는지 확인', e: '경정청구로 환급', ref: 'g-sme', d: [
+          '입사한 지 5년이 지나서 올해 연말정산에는 해당이 없어요.',
+          '감면받을 수 있었던 기간에 신청을 못 하셨다면, 최근 5년 치는 경정청구로 돌려받을 수 있어요.',
+          '이직하셨다면 5년은 감면을 처음 받은 회사 입사일부터 이어서 세요.' ] });
+      } else {
+        free.push({ id: 'sme', t: '중소기업 취업자 소득세 감면', e: sy === 'edge' ? '올해는 5년이 되는 달까지만' : '소득세 90% 또는 70% 감면', ref: 'g-sme', d: [
+          sy === 'edge' ? '입사일부터 5년이 되는 달까지만 감면돼요. 2021년 3월 15일에 입사하셨다면 올해는 3월 급여까지예요.'
+            : (sy === 'in' ? '입사일부터 5년이 되는 달까지 감면돼요. 2022년 이후에 입사하셨으니 올해 받은 급여는 전부 대상이에요.'
+              : '입사일부터 5년이 되는 달까지만 감면돼요. 5년이 지났다면 올해는 대상이 아니에요.'),
+          sy === 'edge' ? '입사 당시 만 15~34세였다면 90%예요(연 200만 원 한도). 60세 이상·장애인·경력단절 근로자는 3년이라 이미 끝났어요.'
+            : '입사 당시 만 15~34세면 5년간 90%, 60세 이상·장애인·경력단절 근로자는 3년간 70%예요(연 200만 원 한도).',
+          '감면신청서를 회사에 냈는지 확인해보세요. 안 내셨다면 지금 바로 제출!',
+          '이직하셨다면 새 회사에 신청서를 다시 내야 해요. 5년은 감면을 처음 받은 회사 입사일부터 이어서 세요.',
+          '예전에 놓친 해는 경정청구로 돌려받을 수 있어요.' ] });
+      }
     }
     var ma = (f.med || f.preg || f.pmed) ? amt('med') : null, medNote = null, medE = null;
     if (ma !== null) {
@@ -1520,7 +1545,8 @@ var YE = (function () {
       }
     }
 
-    doc.push({ id: 'docs', t: '간소화 서비스에 안 뜨는 영수증', e: '1월 중순 개통', ref: 'g-miss', d: [
+    doc.push({ id: 'docs', t: '간소화 서비스에 안 뜨는 영수증 직접 챙기기', e: '', ref: 'g-miss', d: [
+      '홈택스 연말정산 간소화 서비스는 1월 중순에 열려요. 열리면 빠진 자료가 없는지부터 확인하세요.',
       '안경·렌즈, 취학 전 아동 학원비, 일부 기부금은 자주 빠져요.',
       '의료비가 빠졌다면 병원에서 영수증을 받아서 회사에 직접 내시면 돼요.' ] });
     if (f.arts && kids >= 1) {
@@ -1615,6 +1641,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
 
   /* ═════════ 내 상황 → 영수증 ═════════ */
   var form = $('#form'), payEl = $('#pay'), homeG = $('[data-single="home"]'), kidsG = $('[data-single="kids"]'), kidMore = $('#kid-more');
+  var smeG = $('[data-single="smeY"]'), smeMore = $('#sme-more');
   var cPay = $('#c-pay'), cKids = $('[data-single="c-kids"]'), cCredit = $('#c-credit'), cDebit = $('#c-debit'), cMore = $('#c-more');
   var lastSyncPay = null;
 
@@ -1628,6 +1655,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
       row.hidden = !on; if (on) any = true;
     });
     amtsBox.hidden = !any;
+    smeMore.hidden = !pressed('sme'); // 중소기업 재직을 고르면 입사한 해를 묻는다
   }
   function readAmts() {
     var a = {};
@@ -1638,12 +1666,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   function readState() {
     var f = {};
     $$('.chip[data-f]', form).forEach(function (c) { if (c.getAttribute('aria-pressed') === 'true' && !c.closest('[hidden]')) f[c.getAttribute('data-f')] = true; });
-    return { pay: num(payEl), home: singleVal(homeG) || 'none', kids: parseInt(singleVal(kidsG) || '0', 10), f: f, a: readAmts() };
+    return { pay: num(payEl), home: singleVal(homeG) || 'none', kids: parseInt(singleVal(kidsG) || '0', 10), f: f, a: readAmts(), smeY: f.sme ? singleVal(smeG) : null };
   }
   function saveForm() {
     var s = readState(), a = {};
     $$('.amt input', amtsBox).forEach(function (i) { var v = num(i); if (v) a[i.closest('.amt').getAttribute('data-a')] = v; });
-    store.set('form', { pay: s.pay, home: singleVal(homeG), kids: singleVal(kidsG), f: Object.keys(s.f), a: a });
+    store.set('form', { pay: s.pay, home: singleVal(homeG), kids: singleVal(kidsG), f: Object.keys(s.f), a: a, smeY: singleVal(smeG) });
   }
   function syncCalcFromForm() {
     var p = num(payEl);
@@ -1656,7 +1684,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   $$('#pay-quick .chip').forEach(function (c) {
     c.addEventListener('click', function () { setNum(payEl, Number(c.getAttribute('data-v'))); payEl.dispatchEvent(new Event('input')); });
   });
-  [homeG, kidsG].forEach(function (g) {
+  [homeG, kidsG, smeG].forEach(function (g) {
     g.addEventListener('click', function (e) {
       var c = e.target.closest('.chip'); if (!c) return;
       var was = c.getAttribute('aria-pressed') === 'true';
@@ -1673,10 +1701,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
   });
   $$('.amt input', amtsBox).forEach(function (i) { bindNum(i, saveForm); });
 
-  var wrap = $('#receipt-wrap'), rc = $('#receipt'), lastResult = null;
+  var wrap = $('#receipt-wrap'), rc = $('#receipt');
 
   function renderReceipt(animate) {
-    var S = readState(), R = YE.buildItems(S, { previewOver: previewOver }); lastResult = R;
+    var S = readState(), R = YE.buildItems(S, { previewOver: previewOver });
     var done = store.get('done') || {};
     var t = kstToday(), date = t.y + '.' + ('0' + (t.m + 1)).slice(-2) + '.' + ('0' + t.d).slice(-2);
     var h = '';
@@ -1700,8 +1728,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     if (R.out.length) h += '<p class="out"><b>내 총급여로는 안 되는 것</b><br>' + R.out.map(esc).join('<br>') + '</p>';
     if (R.pay === null) h += '<p class="out">총급여를 넣으시면 공제율이랑 공제 금액까지 내 숫자로 계산해 드려요.</p>';
     h += '<hr class="dbl"><div class="total"><span>합계</span><b>챙길 것 ' + R.count + '건</b></div><div class="barcode" id="rc-bar"></div>';
-    h += '<button type="button" class="btn ghost" id="copy">영수증 글로 복사하기</button><p class="toast" id="toast" role="status"></p>';
-    h += '<p class="thanks">상황이 바뀌면 위에서 다시 뽑으시면 돼요.</p>';
+    h += '<p class="thanks">상황이 바뀌면 위에서 다시 영수증 뽑으면 돼요!</p>';
     rc.innerHTML = h;
     barcode($('#rc-bar'), 'MINE-' + R.count + '-' + (R.pay || 0) + '-' + Object.keys(S.f).join(''));
     wrap.hidden = false;
@@ -1742,34 +1769,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     var it = e.target.closest('.it'); if (!it) return;
     var done = store.get('done') || {}; done[it.getAttribute('data-id')] = e.target.checked; store.set('done', done);
     it.classList.toggle('done', e.target.checked);
-  });
-
-  function receiptText() {
-    if (!lastResult) return '';
-    var L = ['[2026 연말정산] 뿅아리 맞춤 영수증', '총급여 ' + (lastResult.pay === null ? '안 넣음' : won(lastResult.pay) + '만 원') + ' / 챙길 것 ' + lastResult.count + '건'];
-    if (lastResult.amts.length) L.push(lastResult.amts.map(function (x) { return x.k + ' ' + won(x.v) + '만 원'; }).join(' / '));
-    L.push('');
-    lastResult.groups.forEach(function (g) {
-      if (!g.items.length) return;
-      L.push('■ ' + g.title);
-      g.items.forEach(function (it) { L.push('□ ' + it.t + (it.e ? ' (' + it.e + ')' : '')); it.d.forEach(function (x) { L.push('   - ' + x); }); });
-      L.push('');
-    });
-    L.push('뿅글이 2026 연말정산 완벽 가이드 (2026.12.02 기준)');
-    return L.join('\n');
-  }
-  rc.addEventListener('click', function (e) {
-    if (!e.target.closest('#copy')) return;
-    var text = receiptText(), toast = $('#toast');
-    var ok = function () { toast.textContent = '복사했어요. 메모장에 붙여넣어 두세요!'; };
-    var fail = function () {
-      try {
-        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); var done = document.execCommand('copy'); document.body.removeChild(ta);
-        if (done) ok(); else toast.textContent = '이 화면에서는 복사가 막혀 있어요. 영수증을 길게 눌러 직접 복사해 주세요.';
-      } catch (err) { toast.textContent = '이 화면에서는 복사가 막혀 있어요. 영수증을 길게 눌러 직접 복사해 주세요.'; }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail); else fail();
   });
 
   /* ═════════ 카드 계산기 ═════════ */
@@ -1879,6 +1878,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
       if (f.home) single(homeG, f.home);
       if (f.kids !== null && f.kids !== undefined) { single(kidsG, f.kids); kidMore.hidden = !(parseInt(f.kids, 10) >= 1); }
       (f.f || []).forEach(function (k) { var c = $('.chip[data-f="' + k + '"]', form); if (c) c.setAttribute('aria-pressed', 'true'); });
+      if (f.smeY) single(smeG, f.smeY);
       Object.keys(f.a || {}).forEach(function (k) { var i = $('.amt[data-a="' + k + '"] input', amtsBox); if (i) setNum(i, f.a[k]); });
     }
     syncAmts();
