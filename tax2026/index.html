@@ -259,8 +259,6 @@ hr.dbl { border-top: 4px double var(--ink); }
 .gauge .tick span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--rcpt); font-size: 11.5px; font-weight: 700; color: var(--red); }
 .gauge .tick.a span { bottom: calc(100% + 2px); }
 .gauge .tick.b span { top: calc(100% + 2px); }
-.gauge .tick.b.edge span { left: auto; right: 0; transform: none; }
-.gauge .tick.a.edge-l span { left: 0; transform: none; }
 /* 계산 결론: 라벨테이프 + 형광펜 그은 제목 (색 띠 상자는 안 씀) */
 .verdict { position: relative; margin-top: 30px; padding: 26px 16px 16px; background: var(--paper-2); border-radius: 16px 11px 17px 12px; }
 .verdict .tape { position: absolute; left: 14px; top: -12px; background: var(--ink); color: #fff; font-family: var(--rcpt); font-size: 13.5px; font-weight: 700; line-height: 1.3; padding: 3px 11px 4px; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 2px 0 rgba(0, 0, 0, .14); }
@@ -418,7 +416,7 @@ td b { font-weight: 800; }
       <li>중소기업 취업자 소득세 감면</li>
     </ul>
     <h4>일부 사업자만 되는 것</h4>
-    <p>의료비·교육비·월세는 성실신고확인서를 내는 사업자만 받을 수 있어요.</p>
+    <p>의료비·교육비·월세는 성실사업자 요건을 갖췄거나 성실신고확인서를 내는 사업자만 받을 수 있어요.</p>
     <p class="small">1단계 영수증은 '총급여'로 계산해서 사업자는 금액이 안 맞아요. 이 페이지에서는 해당되는 것에 대한 항목 설명만 참고하세요. 아! 회사를 다니면서 사업도 하는 일명 N잡러는 직장인으로서 이 페이지를 잘 참고하면 되고, 사업에 쓴 카드값만 카드 공제에서 빼면 됩니다!</p>
   </div>
 </details>
@@ -905,7 +903,7 @@ td b { font-weight: 800; }
         <li>3년 이상 보유해야 하고, 그 전에 팔면 공제받은 세금을 다시 내야 해요</li>
         <li>가입한 금융사에서 연말정산용 납입증명서를 확인해보세요</li>
       </ul>
-      <p class="small">올해 5~6월과 9~10월에 판매됐어요. 원금 손실 가능성이 있는 상품이라, 단순히 소득공제율만 보고 투자하는 건 추천하지 않아요.</p>
+      <p class="small">올해 5월과 9~10월에 판매됐어요. 원금 손실 가능성이 있는 상품이라, 단순히 소득공제율만 보고 투자하는 건 추천하지 않아요.</p>
     </div>
   </details>
 
@@ -1829,8 +1827,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     var max = Math.max(r.total, r.creditOnlyFull) * 1.06, pT = r.T / max * 100, pF = r.creditOnlyFull / max * 100;
     var h = '<hr class="dash">';
     h += '<div class="gauge" aria-hidden="true"><i style="width:' + Math.min(100, r.total / max * 100).toFixed(1) + '%"></i>' +
-      '<div class="tick a' + (pT < 16 ? ' edge-l' : '') + '" style="left:' + pT.toFixed(1) + '%"><span>공제 시작 ' + won(Math.round(r.T)) + '만</span></div>' +
-      '<div class="tick b edge" style="left:' + pF.toFixed(1) + '%"><span>신용카드만 써도 한도 ' + won(Math.round(r.creditOnlyFull)) + '만</span></div></div>';
+      '<div class="tick a" style="left:' + pT.toFixed(1) + '%"><span>공제 시작 ' + won(Math.round(r.T)) + '만</span></div>' +
+      '<div class="tick b" style="left:' + pF.toFixed(1) + '%"><span>신용카드만 써도 한도 ' + won(Math.round(r.creditOnlyFull)) + '만</span></div></div>';
     h += row('올해 카드 사용액', W(r.total));
     h += row('공제 시작 (총급여의 25%)', W(r.T));
     h += row('신용카드분 × 15%', W(r.cDed));
@@ -1864,6 +1862,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
         '<p class="small" style="margin-top:6px">' + (b - a > 0.05 ? '체크카드로 쓰면 세금이 약 ' + tax(b - a).toLocaleString('ko-KR') + '원 더 줄어요.' : '어느 카드로 써도 공제는 똑같아요. 혜택 좋은 카드로 쓰세요!') + '</p></div>';
     }
     out.innerHTML = h;
+    fitTicks();
+  }
+  /* 눈금 글자는 눈금 한가운데에 두되, 막대 밖으로 나가면 안쪽으로 밀어 넣는다 */
+  function fitTicks() {
+    var g = $('.gauge', out); if (!g) return;
+    var W = g.clientWidth; if (!W) return;
+    $$('.tick', g).forEach(function (t) {
+      var s = t.firstElementChild; if (!s) return;
+      var w = s.offsetWidth, x = t.offsetLeft + t.offsetWidth / 2;
+      var left = Math.max(0, Math.min(Math.round(x - w / 2), W - w));
+      s.style.left = (left - t.offsetLeft) + 'px'; s.style.transform = 'none';
+    });
+  }
+  window.addEventListener('resize', fitTicks);
+  window.addEventListener('load', fitTicks);
+  if (document.fonts) { // 글꼴이 늦게 도착하면 글자 폭이 달라지니 그때 다시 맞춘다
+    if (document.fonts.ready) document.fonts.ready.then(fitTicks, function () { /* 글꼴을 못 받아도 그대로 둔다 */ });
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTicks);
   }
   [cPay, cCredit, cDebit, cMore].forEach(function (el) { bindNum(el, function () { if (el === cPay) rateOverride = null; calc(); }); });
   cKids.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (!c) return; single(cKids, c.getAttribute('data-v')); calc(); });
