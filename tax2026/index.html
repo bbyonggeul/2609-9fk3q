@@ -81,8 +81,7 @@ hr.dbl { border-top: 4px double var(--ink); }
 .row .k { flex: 0 1 auto; min-width: 0; }
 .row .dots { flex: 1 0 14px; border-bottom: 1.5px dotted var(--dot); transform: translateY(-5px); }
 .row .v { flex: none; font-weight: 700; text-align: right; }
-a.row:hover .k, a.row:focus-visible .k { background: linear-gradient(transparent 52%, var(--hl) 52%); }
-a.row .v::after { content: " ▾"; font-weight: 400; color: var(--muted); }
+.row.due .v { color: var(--red); }
 .row.big { font-size: 17px; padding: 6px 0; }
 .row.big .v { font-size: 20px; }
 
@@ -101,11 +100,26 @@ a.row .v::after { content: " ▾"; font-weight: 400; color: var(--muted); }
 .hero .sheet { margin-top: 12px; transform: rotate(-.8deg); }
 .hero .rc { padding-left: 22px; padding-right: 22px; }
 .shop { text-align: center; font-family: var(--rcpt); font-weight: 700; font-size: 15px; letter-spacing: .5em; text-indent: .5em; }
-.shop-sub { text-align: center; font-family: var(--rcpt); font-size: 12px; color: var(--muted); margin-top: 2px; }
+.shop.made { letter-spacing: .16em; text-indent: .16em; }
+.hello { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--line); font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.hello p + p { margin-top: 8px; }
+.hello b { color: var(--ink); font-weight: 800; }
 .hero h1 { font-size: clamp(46px, 14.2vw, 78px); line-height: .98; letter-spacing: -.045em; margin-top: 4px; }
 .hero h1 span { display: block; }
 .hero .lead { font-size: 16px; font-weight: 600; margin-top: 14px; color: var(--ink-2); }
-.hero .stamp { position: absolute; right: 18px; top: 92px; z-index: 2; }
+.hero .stamp { position: absolute; right: 18px; top: 70px; z-index: 2; }
+/* 목차: 일정 줄과 헷갈리지 않게 누르는 버튼 모양으로 */
+.toc-h { text-align: center; font-family: var(--rcpt); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .4em; text-indent: .4em; margin-bottom: 10px; }
+.toc a { display: block; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 9px; padding: 12px 13px; line-height: 1.3; background: var(--paper); }
+.toc a b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.toc a span { display: block; font-family: var(--rcpt); font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.toc a:hover, .toc a:focus-visible { background: var(--hl); }
+.toc a.toc-main { background: var(--ink); color: #fff; padding: 15px 16px; }
+.toc a.toc-main b { font-size: 18px; }
+.toc a.toc-main span { color: rgba(255, 255, 255, .78); }
+.toc a.toc-main:hover, .toc a.toc-main:focus-visible { background: #000; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.toc-grid > * { min-width: 0; }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--rcpt); }
 .total span { font-size: 15px; font-weight: 700; }
 .total b { font-family: var(--font); font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
@@ -296,13 +310,13 @@ td b { font-weight: 800; }
   .app { padding-left: 12px; padding-right: 12px; }
   .nav { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
   .rc { padding-left: 16px; padding-right: 16px; }
-  .hero .stamp { right: 10px; top: 96px; transform: rotate(-5deg) scale(.86); transform-origin: right top; }
+  .hero .stamp { right: 10px; top: 74px; transform: rotate(-5deg) scale(.86); transform-origin: right top; }
   .fields input { font-size: 19px; }
 }
 @media (min-width: 700px) {
   .app { padding-top: 34px; }
   .hero h1 { font-size: 80px; }
-  .hero .stamp { right: 28px; top: 104px; }
+  .hero .stamp { right: 28px; top: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -326,25 +340,33 @@ td b { font-weight: 800; }
   <p class="hero-top">풀패키지 결제자 전용</p>
   <div class="sheet">
     <div class="rc zz">
-      <p class="shop">뿅글이</p>
-      <p class="shop-sub">-뿅글이 제작-</p>
+      <p class="shop made">-뿅글이 제작-</p>
       <hr class="dbl">
       <h1><span>2026</span><span>연말정산</span><span>완벽 가이드</span></h1>
       <p class="lead">올해가 끝나기 전에 꼭 챙겨야 할 내 돈</p>
+      <div class="hello">
+        <p>뿅아리들, 우리는 연봉도 혼인 여부도, 상황이 다 다르잖아요. 그런데 상황에 따라 쓸 수 있는 절세 수단이 참 다르거든요!</p>
+        <p>원래는 보너스 영상으로 올리려고 했는데, 그러면 내 상황에는 필요 없는 얘기까지 듣게 될 수 있어서요.</p>
+        <p>그래서 아예 여러분 각자 상황에 맞게, 최적의 연말정산 세팅을 할 수 있도록 이 페이지를 만들어봤습니다.</p>
+        <p><b>조금 귀찮아도 지금 챙겨두면 내년 2월의 내가 고마워할 거예요. 뿅아리들 파이팅!</b></p>
+      </div>
       <span class="stamp" id="dday" aria-live="off"><small>12.31까지</small><b>D-29</b></span>
       <hr class="dash">
       <div class="row"><span class="k">귀속연도</span><span class="dots"></span><span class="v">2026년</span></div>
       <div class="row"><span class="k">정산 시기</span><span class="dots"></span><span class="v">2027년 1~2월</span></div>
       <div class="row"><span class="k">기준일</span><span class="dots"></span><span class="v">2026.12.02</span></div>
-      <div class="row"><span class="k">미리보기 마감</span><span class="dots"></span><span class="v">12.18 (금)</span></div>
-      <div class="row"><span class="k">올해 지출 마감</span><span class="dots"></span><span class="v">12.31 (목)</span></div>
+      <div class="row due"><span class="k">미리보기 마감</span><span class="dots"></span><span class="v">12.18 (금)</span></div>
+      <div class="row due"><span class="k">올해 지출 마감</span><span class="dots"></span><span class="v">12.31 (목)</span></div>
       <hr class="dash">
-      <nav aria-label="목차">
-        <a class="row" href="#changes"><span class="k">올해 달라진 것</span><span class="dots"></span><span class="v" id="n-chg">10건</span></a>
-        <a class="row" href="#mine"><span class="k">내 상황 맞춤 영수증</span><span class="dots"></span><span class="v">뽑기</span></a>
-        <a class="row" href="#calc"><span class="k">카드 계산기</span><span class="dots"></span><span class="v">계산</span></a>
-        <a class="row" href="#guide"><span class="k">전체 가이드</span><span class="dots"></span><span class="v" id="n-doc">21항목</span></a>
-        <a class="row" href="#todo"><span class="k">체크리스트</span><span class="dots"></span><span class="v" id="n-todo">24개</span></a>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-h">바로가기</p>
+        <a class="toc-main" href="#mine"><b>내 상황 맞춤 영수증 뽑기</b><span>해당하는 것만 누르면 챙길 것만 나와요</span></a>
+        <div class="toc-grid">
+          <a href="#changes"><b>올해 달라진 것</b><span id="n-chg">10건</span></a>
+          <a href="#calc"><b>카드 계산기</b><span>신용카드 vs 체크카드</span></a>
+          <a href="#guide"><b>전체 가이드</b><span id="n-doc">21항목</span></a>
+          <a href="#todo"><b>체크리스트</b><span id="n-todo">25개</span></a>
+        </div>
       </nav>
       <hr class="dbl">
       <div class="total"><span>합계</span><b>13월의 월급</b></div>
@@ -360,7 +382,7 @@ td b { font-weight: 800; }
     <h3 id="h-three">누구나 알아야 할 3가지</h3>
     <ol class="four">
       <li><div><b>환급에는 한도가 있어요</b>돌려받는 돈은 1년 동안 월급에서 미리 뗀 세금까지예요. 최종 세금(결정세액)이 이미 0원이라면 연금저축을 더 넣든 기부를 하든 환급은 안 늘어나요.</div></li>
-      <li><div><b>12월 31일이 지나면 챙기고 싶어도 못 챙겨요</b>카드 결제, 고향사랑기부, 연금·청약 납입, 혼인신고는 올해 날짜로 찍혀야 올해 공제거든요.</div></li>
+      <li><div><b>12월 31일이 지나면 못 챙겨요</b>카드 결제, 고향사랑기부, 연금·청약 납입, 혼인신고는 올해 날짜로 찍혀야 올해 공제거든요.</div></li>
       <li><div id="three-preview"><b>미리보기는 12월 18일까지예요</b>홈택스 → 장려금·연말정산·기부금 → 편리한 연말정산 → 연말정산 미리보기. 예상 결정세액부터 보고 움직이세요!</div></li>
     </ol>
   </div>
@@ -1534,7 +1556,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = YE;
     var done = store.get('done') || {};
     var t = kstToday(), date = t.y + '.' + ('0' + (t.m + 1)).slice(-2) + '.' + ('0' + t.d).slice(-2);
     var h = '';
-    h += '<div class="rcpt-h"><p class="shop">뿅글이</p><h3>뿅아리 맞춤 영수증</h3></div><hr class="dash">';
+    h += '<div class="rcpt-h"><p class="shop made">-뿅글이 제작-</p><h3>뿅아리 맞춤 영수증</h3></div><hr class="dash">';
     h += '<div class="row"><span class="k">발행일</span><span class="dots"></span><span class="v">' + date + '</span></div>';
     h += '<div class="row"><span class="k">총급여</span><span class="dots"></span><span class="v">' + (R.pay === null ? '안 넣음' : won(R.pay) + '만 원') + '</span></div>';
     h += '<div class="row"><span class="k">챙길 것</span><span class="dots"></span><span class="v">' + R.count + '건</span></div>';
